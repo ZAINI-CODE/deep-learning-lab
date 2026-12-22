@@ -1,0 +1,75 @@
+{
+  "task": 6,
+  "title": "Convolution, padding, stride and pooling",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0",
+    "playwright": "1.66.1"
+  },
+  "tables": {
+    "edges": [
+      {
+        "Left": 30,
+        "Middle": 30,
+        "Right": 0
+      },
+      {
+        "Left": 30,
+        "Middle": 30,
+        "Right": 0
+      },
+      {
+        "Left": 30,
+        "Middle": 30,
+        "Right": 0
+      }
+    ],
+    "layers": [
+      {
+        "Layer": "conv2d",
+        "Shape": "(28, 28, 32)",
+        "Parameters": 320
+      },
+      {
+        "Layer": "max_pooling2d",
+        "Shape": "(14, 14, 32)",
+        "Parameters": 0
+      },
+      {
+        "Layer": "conv2d_1",
+        "Shape": "(12, 12, 64)",
+        "Parameters": 18496
+      },
+      {
+        "Layer": "max_pooling2d_1",
+        "Shape": "(6, 6, 64)",
+        "Parameters": 0
+      }
+    ],
+    "pool": [
+      {
+        "Left": 6,
+        "Right": 5
+      },
+      {
+        "Left": 8,
+        "Right": 9
+      }
+    ]
+  },
+  "figures": [
+    "edges",
+    "check"
+  ],
+  "findings": {
+    "A": "With stride 1 and no padding, 5 \u2212 3 + 1 = 3. Each window subtracts the left column from the right. The sums are 3 \u00d7 (10 \u2212 0) = 30, 30 and 3 \u00d7 (10 \u2212 10) = 0. All three rows match.",
+    "B": "Same padding keeps 28, pooling halves it to 14, valid convolution gives 14 \u2212 3 + 1 = 12 and pooling gives 6. The counts are (9 + 1) \u00d7 32 = 320 and (9 \u00d7 32 + 1) \u00d7 64 = 18,496. Pooling adds no weights.",
+    "C": "The upper blocks give max(1,3,4,6) = 6 and max(2,1,5,2) = 5. The lower blocks give max(7,2,3,8) = 8 and max(9,1,4,6) = 9."
+  },
+  "conclusion": "The two nonzero output columns locate the vertical edge. The CNN has 18,816 parameters."
+}

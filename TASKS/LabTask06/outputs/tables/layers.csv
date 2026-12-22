@@ -1,0 +1,5 @@
+Layer,Shape,Parameters
+conv2d,"(28, 28, 32)",320
+max_pooling2d,"(14, 14, 32)",0
+conv2d_1,"(12, 12, 64)",18496
+max_pooling2d_1,"(6, 6, 64)",0

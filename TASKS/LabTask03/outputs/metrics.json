@@ -1,0 +1,165 @@
+{
+  "task": 3,
+  "title": "MNIST digit recognition",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0"
+  },
+  "tables": {
+    "samples": [
+      {
+        "Index": 0,
+        "Digit": 5
+      },
+      {
+        "Index": 1,
+        "Digit": 0
+      },
+      {
+        "Index": 2,
+        "Digit": 4
+      },
+      {
+        "Index": 3,
+        "Digit": 1
+      },
+      {
+        "Index": 4,
+        "Digit": 9
+      },
+      {
+        "Index": 5,
+        "Digit": 2
+      },
+      {
+        "Index": 6,
+        "Digit": 1
+      },
+      {
+        "Index": 7,
+        "Digit": 3
+      },
+      {
+        "Index": 8,
+        "Digit": 1
+      }
+    ],
+    "parameters": [
+      {
+        "Layer": "Hidden 1",
+        "Calculation": "(784 + 1) \u00d7 128",
+        "Parameters": 100480
+      },
+      {
+        "Layer": "Hidden 2",
+        "Calculation": "(128 + 1) \u00d7 64",
+        "Parameters": 8256
+      },
+      {
+        "Layer": "Output",
+        "Calculation": "(64 + 1) \u00d7 10",
+        "Parameters": 650
+      }
+    ],
+    "batch_64_history": [
+      {
+        "epoch": 1,
+        "accuracy": 0.915481507778168,
+        "loss": 0.293111503124237,
+        "val_accuracy": 0.960833311080933,
+        "val_loss": 0.129987075924873
+      },
+      {
+        "epoch": 2,
+        "accuracy": 0.961907386779785,
+        "loss": 0.126854300498962,
+        "val_accuracy": 0.969833314418793,
+        "val_loss": 0.097656451165676
+      },
+      {
+        "epoch": 3,
+        "accuracy": 0.974092602729797,
+        "loss": 0.086230412125587,
+        "val_accuracy": 0.97350001335144,
+        "val_loss": 0.086160123348236
+      },
+      {
+        "epoch": 4,
+        "accuracy": 0.981074094772339,
+        "loss": 0.063351199030876,
+        "val_accuracy": 0.97350001335144,
+        "val_loss": 0.086053587496281
+      },
+      {
+        "epoch": 5,
+        "accuracy": 0.985759258270264,
+        "loss": 0.04727590456605,
+        "val_accuracy": 0.97350001335144,
+        "val_loss": 0.087832845747471
+      }
+    ],
+    "batch_256_history": [
+      {
+        "epoch": 1,
+        "accuracy": 0.880537033081055,
+        "loss": 0.439423888921738,
+        "val_accuracy": 0.953166663646698,
+        "val_loss": 0.180408716201782
+      },
+      {
+        "epoch": 2,
+        "accuracy": 0.947259247303009,
+        "loss": 0.181987687945366,
+        "val_accuracy": 0.961499989032745,
+        "val_loss": 0.13203689455986
+      },
+      {
+        "epoch": 3,
+        "accuracy": 0.961259245872498,
+        "loss": 0.131897658109665,
+        "val_accuracy": 0.967999994754791,
+        "val_loss": 0.112727925181389
+      },
+      {
+        "epoch": 4,
+        "accuracy": 0.969277799129486,
+        "loss": 0.102815598249435,
+        "val_accuracy": 0.970333337783814,
+        "val_loss": 0.104253485798836
+      },
+      {
+        "epoch": 5,
+        "accuracy": 0.975833356380463,
+        "loss": 0.083497799932957,
+        "val_accuracy": 0.972333312034607,
+        "val_loss": 0.09734795987606
+      }
+    ],
+    "comparison": [
+      {
+        "Batch": 64,
+        "Accuracy": 0.973800003528595
+      },
+      {
+        "Batch": 256,
+        "Accuracy": 0.969399988651276
+      }
+    ]
+  },
+  "figures": [
+    "digits",
+    "batch_64_curves",
+    "batch_256_curves"
+  ],
+  "findings": {
+    "A": "Dividing by 255 gives pixel values from 0 to 1. Each training row holds 784 pixels.",
+    "B": "One bias per unit gives 109,386 parameters in total. The layer counts agree with the Keras summary.",
+    "C": "Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 97.38% for 64 and 96.94% for 256."
+  },
+  "conclusion": "Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was 0.44 percentage points."
+}

@@ -1,0 +1,4 @@
+Check,Raw,Deduplicated,After filling
+Rows,891,784,784
+Missing age,177,106,0
+Missing port,2,2,0

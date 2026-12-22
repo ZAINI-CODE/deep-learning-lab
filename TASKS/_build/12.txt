@@ -1,0 +1,144 @@
+Handbook chatbot and evaluation
+---
+Build an extractive handbook chatbot in Gradio. Show the sources and compare five answers with and without retrieval.
+---
+The same fictional handbook and FAISS search as Task 11, rebuilt here so this notebook can run on its own.
+---
+Prompt and extractive answer|Gradio chat and sources|Testing with and without retrieval
+---
+faiss-cpu onnxruntime tokenizers huggingface-hub scikit-learn gradio playwright
+---
+
+---
+import faiss
+import onnxruntime as ort
+from tokenizers import Tokenizer
+from huggingface_hub import hf_hub_download
+from sklearn.preprocessing import normalize
+
+handbook = """Students need a minimum attendance of 75% in each course to sit the final exam.
+Report attendance errors to your teacher within seven days.
+Pay the semester fee by 10 September and keep the receipt for registration.
+The library opens at 8 am and closes at 6 pm from Monday to Friday.
+Students may borrow two library books at a time for up to fourteen days.
+Carry your student card and show it at the main gate when you enter campus.
+Hostel residents must return by 9 pm unless the warden approves a late pass.
+Submit lab work through the course portal before midnight on the due date.
+Ask the exam office for a grade review within five days of the result.
+To drop a course, give a signed form to the registrar by the end of week two."""
+
+chunks = []
+for start in range(0, len(handbook), 250):
+    chunks.append(handbook[start:start+300])
+    if start + 300 >= len(handbook):
+        break
+print(len(chunks))
+print(chunks[0])
+print(chunks[1])
+repo = "sentence-transformers/all-MiniLM-L6-v2"
+def model_file(name):
+    cache = os.getenv("LAB_ASSETS")
+    if cache and (Path(cache) / name).exists():
+        return str(Path(cache) / name)
+    return hf_hub_download(repo, name)
+
+tokenizer = Tokenizer.from_file(model_file("tokenizer.json"))
+tokenizer.enable_padding()
+tokenizer.enable_truncation(max_length=256)
+session = ort.InferenceSession(model_file("onnx/model.onnx"),
+                               providers=["CPUExecutionProvider"])
+
+def embed(texts):
+    tokens = tokenizer.encode_batch(texts)
+    ids = np.array([t.ids for t in tokens], dtype=np.int64)
+    mask = np.array([t.attention_mask for t in tokens], dtype=np.int64)
+    inputs = {"input_ids": ids, "attention_mask": mask, "token_type_ids": np.zeros_like(ids)}
+    words = session.run(None, inputs)[0]
+    average = (words * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1, keepdims=True)
+    return normalize(average.astype("float32"))
+
+questions = ["What is the minimum attendance required?", "When does the library close?",
+             "When is the semester fee due?"]
+vectors = embed(chunks)
+scores = embed(questions) @ vectors.T
+
+index = faiss.IndexFlatIP(vectors.shape[1])
+index.add(vectors)
+def retrieve(question):
+    scores, ids = index.search(embed([question]), 3)
+    return [(int(i)+1, float(s), chunks[i]) for i, s in zip(ids[0], scores[0])]
+
+
+import gradio as gr
+import re
+
+template = "Quote one rule that answers the question. If none fits, say Unknown.\nRules\n{context}\nQuestion\n{question}"
+
+def answer(question, rag=True, cutoff=0.50):
+    hits = retrieve(question) if rag else []
+    context = "\n".join(chunk for number, score, chunk in hits)
+    prompt = template.format(context=context, question=question)
+    rules, query = prompt.split("\nRules\n", 1)[1].split("\nQuestion\n", 1)
+    lines = [line for line in rules.splitlines() if line in handbook.splitlines()]
+    if not lines:
+        return "Unknown"
+    scores = embed(lines) @ embed([query])[0]
+    best = scores.argmax()
+    if scores[best] < cutoff:
+        return "Unknown"
+    return lines[best]
+print(template)
+print(answer(questions[0]))
+table("prompt", [[template]], ["Template"])
+finding("A", "The prompt puts the retrieved text beside the question. The extractor compares complete rules with the question and quotes the closest rule if its score reaches 0.50.")
+---
+def chat(message, history):
+    sources = [f"Chunk {n} ({s:.3f})\n{text}" for n, s, text in retrieve(message)]
+    return answer(message) + "\n\n" + "\n\n".join(sources)
+demo = gr.ChatInterface(chat, title="Student handbook", examples=questions, type="messages")
+app, url, _ = demo.launch(share=False, inline=False, prevent_thread_lock=True, quiet=True)
+print("Local chat", url)
+print(chat(questions[0], []))
+
+from concurrent.futures import ThreadPoolExecutor
+from playwright.sync_api import sync_playwright
+
+def capture_chat():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="msedge" if platform.system()=="Windows" else None)
+        page = browser.new_page(viewport={"width":1000,"height":610})
+        page.goto(url + "?__theme=light")
+        field = page.locator("textarea").last
+        field.fill(questions[0])
+        field.press("Enter")
+        page.get_by_text("Students need a minimum attendance",exact=False).first.wait_for()
+        page.mouse.move(500,300)
+        page.mouse.wheel(0,-1800)
+        page.wait_for_timeout(700)
+        page.screenshot(path=str(root/"figures/chat.png"))
+        browser.close()
+
+with ThreadPoolExecutor(1) as pool:
+    pool.submit(capture_chat).result()
+plt.figure(figsize=(10,6))
+plt.imshow(plt.imread(root/"figures/chat.png"))
+plt.axis("off")
+figure("interface")
+metrics["figures"].append("chat")
+finding("B", "The chat shows the answer and the matching chunk numbers, scores and source text. The screenshot shows the attendance question.")
+---
+tests = questions + ["How much does parking cost?", "What time does the campus bus leave?"]
+rows = [[q, answer(q, False), answer(q)] for q in tests]
+print(pd.DataFrame(rows, columns=["Question", "Without RAG", "With RAG"]).to_string(index=False))
+
+table("evaluation",rows,["Question","Without retrieval","With retrieval"])
+expected = [handbook.splitlines()[j] for j in [0,3,2]] + ["Unknown","Unknown"]
+correct = sum(r[2]==e for r,e in zip(rows,expected))
+baseline = sum(r[1]==e for r,e in zip(rows,expected))
+metrics.update(correct=correct, baseline_correct=baseline, questions=len(rows))
+question = tests[-1]
+low_answer = answer(question, cutoff=0.40)
+high_answer = answer(question, cutoff=0.50)
+table("cutoff", [[0.40, low_answer], [0.50, high_answer]], ["Cutoff","Bus query answer"])
+finding("C", f"Without retrieved text the extractor always says Unknown. It got {baseline}/5 correct that way and {correct}/5 with retrieval. For the bus question at 0.40 it returned ‘{low_answer}’. At 0.50 it returned ‘{high_answer}’.")
+conclusion = "The handbook gives no bus schedule. Raising the cutoff rejected an unrelated rule in this test. I would test more questions outside the handbook and split on rule boundaries to avoid cutting sentences."

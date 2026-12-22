@@ -1,0 +1,55 @@
+TensorFlow and Keras basics
+---
+Learn the Lahore taxi fare from trips of 1 to 10 km. What does a 12.5 km trip cost? Compare two training lengths.
+---
+A Lahore taxi charges Rs. 50 plus Rs. 30 per kilometre. The training trips cover 1 to 10 km.
+---
+Float32 tensors and reshaping|One-neuron regression|Prediction and training length
+---
+tensorflow
+---
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.layers import Dense
+keras.backend.clear_session()
+keras.utils.set_random_seed(42)
+---
+km = tf.range(1, 11, dtype=tf.float32)
+fare = tf.add(tf.multiply(km, 30), 50)
+for t in [km, fare]:
+    print(t.numpy(), t.shape, t.dtype)
+
+km = tf.reshape(km, (10, 1))
+fare = tf.reshape(fare, (10, 1))
+print(km.shape, fare.shape)
+table("trips", {"Distance (km)": km.numpy().ravel(), "Fare (Rs.)": fare.numpy().ravel()})
+finding("A", f"Both float32 tensors changed from (10,) to {tuple(km.shape)}. Each row pairs a distance with its fare.")
+---
+model = keras.Sequential([keras.Input((1,)), Dense(1, kernel_initializer="zeros")])
+model.compile(optimizer=keras.optimizers.SGD(0.024), loss="mse")
+loss = []
+checkpoints = []
+for epochs in [100, 900]:
+    history = model.fit(km, fare, epochs=epochs, verbose=0)
+    loss.extend(history.history["loss"])
+    w, b = model.get_weights()
+    price = model(tf.constant([[12.5]])).numpy()[0, 0]
+    checkpoints.append([len(loss), float(w[0,0]), float(b[0]), float(loss[-1]), float(price)])
+    print("Epoch", len(loss), "weight", w[0, 0], "bias", b[0], "fare", price)
+table("training", checkpoints, ["Epoch", "Weight", "Bias", "MSE", "Prediction"])
+finding("B", f"I used SGD at 0.024 and mean squared error. After 1,000 epochs the model learned a rate of {w[0,0]:.4f} and a fixed charge of {b[0]:.4f}.")
+---
+plt.figure(figsize=(7, 2.6))
+plt.semilogy(range(1, 1001), loss)
+plt.xlabel("Epoch")
+plt.ylabel("Mean squared error")
+plt.tight_layout()
+figure("loss")
+pd.DataFrame({"Epoch": range(1,1001), "MSE": loss}).to_csv(root / "tables/loss.csv", index=False)
+metrics["tables"]["loss"] = [{"Epoch": i+1, "MSE": float(x)} for i,x in enumerate(loss)]
+actual = 50 + 30*12.5
+errors = [abs(row[-1]-actual) for row in checkpoints]
+table("prediction", [[row[0], row[-1], actual, err] for row,err in zip(checkpoints,errors)],
+      ["Epoch", "Estimate", "True fare", "Absolute error"])
+finding("C", f"The true fare is 50 + 30 × 12.5 = Rs. {actual:g}. The absolute error fell from Rs. {errors[0]:.4f} to Rs. {errors[1]:.4f} after 900 extra epochs.")
+conclusion = f"The neuron predicts Rs. {price:.2f} for a 12.5 km trip."

@@ -1,0 +1,61 @@
+{
+  "task": 10,
+  "title": "Fraud recall and image augmentation",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0",
+    "scikit-learn": "1.7.2",
+    "imbalanced-learn": "0.14.2"
+  },
+  "tables": {
+    "counts": [
+      {
+        "Label": "Normal",
+        "Total": 897,
+        "Train": 718,
+        "Test": 179
+      },
+      {
+        "Label": "Fraud",
+        "Total": 103,
+        "Train": 82,
+        "Test": 21
+      }
+    ],
+    "recall": [
+      {
+        "Method": "Original",
+        "Normal": 718,
+        "Fraud": 82,
+        "Recall": 0.380952380952381
+      },
+      {
+        "Method": "RandomOverSampler",
+        "Normal": 718,
+        "Fraud": 718,
+        "Recall": 0.714285714285714
+      },
+      {
+        "Method": "SMOTE",
+        "Normal": 718,
+        "Fraud": 718,
+        "Recall": 0.666666666666667
+      }
+    ]
+  },
+  "figures": [
+    "augmented"
+  ],
+  "findings": {
+    "A": "The original model found 8 of 21 test fraud cases. Recall was 38.10%.",
+    "B": "Random oversampling copied training examples and gave 71.43% recall. SMOTE interpolated between training examples and gave 66.67%. Both used the same test set.",
+    "C": "A horizontal flip changes the direction of the ankle boot. Rotation changes its angle and zoom changes its size. The eight images all come from one original."
+  },
+  "augmented_images": 8,
+  "conclusion": "RandomOverSampler had the highest fraud recall on this split at 71.43%."
+}

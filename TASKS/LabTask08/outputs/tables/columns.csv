@@ -1,0 +1,16 @@
+Column,Type,Present,Missing
+survived,int64,891,0
+pclass,int64,891,0
+sex,object,891,0
+age,float64,714,177
+sibsp,int64,891,0
+parch,int64,891,0
+fare,float64,891,0
+embarked,object,889,2
+class,category,891,0
+who,object,891,0
+adult_male,bool,891,0
+deck,category,203,688
+embark_town,object,889,2
+alive,object,891,0
+alone,bool,891,0

@@ -1,0 +1,111 @@
+{
+  "task": 11,
+  "title": "Handbook retrieval with MiniLM and FAISS",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "faiss-cpu": "1.16.1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.0",
+    "scikit-learn": "1.7.2"
+  },
+  "tables": {
+    "rules": [
+      {
+        "Rule": "Students need a minimum attendance of 75% in each course to sit the final exam."
+      },
+      {
+        "Rule": "Report attendance errors to your teacher within seven days."
+      },
+      {
+        "Rule": "Pay the semester fee by 10 September and keep the receipt for registration."
+      },
+      {
+        "Rule": "The library opens at 8 am and closes at 6 pm from Monday to Friday."
+      },
+      {
+        "Rule": "Students may borrow two library books at a time for up to fourteen days."
+      },
+      {
+        "Rule": "Carry your student card and show it at the main gate when you enter campus."
+      },
+      {
+        "Rule": "Hostel residents must return by 9 pm unless the warden approves a late pass."
+      },
+      {
+        "Rule": "Submit lab work through the course portal before midnight on the due date."
+      },
+      {
+        "Rule": "Ask the exam office for a grade review within five days of the result."
+      },
+      {
+        "Rule": "To drop a course, give a signed form to the registrar by the end of week two."
+      }
+    ],
+    "chunks": [
+      {
+        "Chunk": 1,
+        "Text": "Students need a minimum attendance of 75% in each course to sit the final exam.\nReport attendance errors to your teacher within seven days.\nPay the semester fee by 10 September and keep the receipt for registration.\nThe library opens at 8 am and closes at 6 pm from Monday to Friday.\nStudents may bor"
+      },
+      {
+        "Chunk": 2,
+        "Text": "es at 6 pm from Monday to Friday.\nStudents may borrow two library books at a time for up to fourteen days.\nCarry your student card and show it at the main gate when you enter campus.\nHostel residents must return by 9 pm unless the warden approves a late pass.\nSubmit lab work through the course porta"
+      },
+      {
+        "Chunk": 3,
+        "Text": "ate pass.\nSubmit lab work through the course portal before midnight on the due date.\nAsk the exam office for a grade review within five days of the result.\nTo drop a course, give a signed form to the registrar by the end of week two."
+      }
+    ],
+    "scores": [
+      {
+        "Chunk 1": 0.52835476398468,
+        "Chunk 2": 0.345754146575928,
+        "Chunk 3": 0.179894149303436,
+        "Question": "What is the minimum attendance required?"
+      },
+      {
+        "Chunk 1": 0.59511137008667,
+        "Chunk 2": 0.519651532173157,
+        "Chunk 3": 0.251759797334671,
+        "Question": "When does the library close?"
+      },
+      {
+        "Chunk 1": 0.558844566345215,
+        "Chunk 2": 0.445371776819229,
+        "Chunk 3": 0.407357633113861,
+        "Question": "When is the semester fee due?"
+      }
+    ],
+    "retrieval": [
+      {
+        "Chunk": 1,
+        "Score": 0.528354942798614,
+        "Text": "Students need a minimum attendance of 75% in each course to sit the final exam.\nReport attendance errors to your teacher within seven days.\nPay the semester fee by 10 September and keep the receipt for registration.\nThe library opens at 8 am and closes at 6 pm from Monday to Friday.\nStudents may bor"
+      },
+      {
+        "Chunk": 2,
+        "Score": 0.345754146575928,
+        "Text": "es at 6 pm from Monday to Friday.\nStudents may borrow two library books at a time for up to fourteen days.\nCarry your student card and show it at the main gate when you enter campus.\nHostel residents must return by 9 pm unless the warden approves a late pass.\nSubmit lab work through the course porta"
+      },
+      {
+        "Chunk": 3,
+        "Score": 0.179894134402275,
+        "Text": "ate pass.\nSubmit lab work through the course portal before midnight on the due date.\nAsk the exam office for a grade review within five days of the result.\nTo drop a course, give a signed form to the registrar by the end of week two."
+      }
+    ]
+  },
+  "figures": [
+    "similarity"
+  ],
+  "findings": {
+    "A": "A step of 250 characters leaves 50 shared characters in adjacent 300-character windows. The handbook produced 3 chunks.",
+    "B": "MiniLM produced 384 values per chunk. The dot product of normalized vectors equals cosine similarity. Larger scores mean closer matches.",
+    "C": "Chunk 1 ranked first with score 0.5284. Only the first chunk contains the attendance percentage."
+  },
+  "conclusion": "The sample rule requires 75% attendance. Asking for three matches returns every chunk here, so the other two are not evidence for the answer."
+}

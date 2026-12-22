@@ -1,0 +1,21 @@
+summary = [f"# Lab {task:02} · {title}", objective]
+for part, text in metrics["findings"].items():
+    summary.extend([f"## Part {part}", text])
+summary.extend(["## Conclusion", conclusion, "## Tables"])
+for key in metrics["tables"]:
+    summary.append(f"[{key.replace('_', ' ')}](tables/{key}.csv)")
+for key in metrics["figures"]:
+    summary.append(f"![{key.replace('_', ' ')}](figures/{key}.png)")
+metrics["conclusion"] = conclusion
+(root / "RESULTS.md").write_text("\n\n".join(summary) + "\n", encoding="utf8")
+(root / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False), encoding="utf8")
+
+files = [root / "RESULTS.md", root / "metrics.json"]
+files += [root / "tables" / (key + ".csv") for key in metrics["tables"]]
+files += [root / "figures" / (key + ".png") for key in metrics["figures"]]
+archive = f"Fa-23-BSCS-530_LabTask{task:02}_outputs.zip"
+with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+    for path in files:
+        z.write(path, path.as_posix())
+print(conclusion)
+print(archive, len(files), "files")

@@ -1,0 +1,74 @@
+{
+  "task": 2,
+  "title": "Hidden layers and forward propagation",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0",
+    "scikit-learn": "1.7.2"
+  },
+  "tables": {
+    "accuracy": [
+      {
+        "Model": "Single neuron",
+        "Test accuracy": 0.860000014305115
+      },
+      {
+        "Model": "MLP",
+        "Test accuracy": 0.980000019073486
+      }
+    ],
+    "forward": [
+      {
+        "Neuron": "Hidden 1",
+        "Input sum": 1.0,
+        "Sigmoid": 0.731058578630005
+      },
+      {
+        "Neuron": "Hidden 2",
+        "Input sum": 0.5,
+        "Sigmoid": 0.622459331201855
+      },
+      {
+        "Neuron": "Output",
+        "Input sum": 0.10859924742815,
+        "Sigmoid": 0.527123160009477
+      }
+    ],
+    "relu": [
+      {
+        "Input": -2,
+        "ReLU": 0
+      },
+      {
+        "Input": -1,
+        "ReLU": 0
+      },
+      {
+        "Input": 0,
+        "ReLU": 0
+      },
+      {
+        "Input": 1,
+        "ReLU": 1
+      },
+      {
+        "Input": 2,
+        "ReLU": 2
+      }
+    ]
+  },
+  "figures": [
+    "boundaries"
+  ],
+  "findings": {
+    "A": "With 400 points for training and 100 for testing, the single neuron scored 86.0%. The hidden layer bent the boundary around the moons and scored 98.0%.",
+    "B": "The sums are 1 \u00d7 0.5 + 2 \u00d7 0.25 = 1 and \u22121 + 2 \u00d7 0.5 + 0.5 = 0.5. Using 1/(1 + exp(\u2212z)) gives 0.731059 and 0.622459. Their difference goes into the last sigmoid, giving 0.527123.",
+    "C": "ReLU is cheap to compute. Its slope is 1 for positive inputs, which lets gradients pass through. For negative inputs it returns 0."
+  },
+  "conclusion": "Without activations, the layers reduce to one linear rule with a bias. Its straight boundary cannot follow both curves."
+}

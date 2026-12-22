@@ -1,0 +1,76 @@
+{
+  "task": 12,
+  "title": "Handbook chatbot and evaluation",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "faiss-cpu": "1.16.1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.0",
+    "scikit-learn": "1.7.2",
+    "gradio": "5.49.1",
+    "playwright": "1.66.1"
+  },
+  "tables": {
+    "prompt": [
+      {
+        "Template": "Quote one rule that answers the question. If none fits, say Unknown.\nRules\n{context}\nQuestion\n{question}"
+      }
+    ],
+    "evaluation": [
+      {
+        "Question": "What is the minimum attendance required?",
+        "Without retrieval": "Unknown",
+        "With retrieval": "Students need a minimum attendance of 75% in each course to sit the final exam."
+      },
+      {
+        "Question": "When does the library close?",
+        "Without retrieval": "Unknown",
+        "With retrieval": "The library opens at 8 am and closes at 6 pm from Monday to Friday."
+      },
+      {
+        "Question": "When is the semester fee due?",
+        "Without retrieval": "Unknown",
+        "With retrieval": "Pay the semester fee by 10 September and keep the receipt for registration."
+      },
+      {
+        "Question": "How much does parking cost?",
+        "Without retrieval": "Unknown",
+        "With retrieval": "Unknown"
+      },
+      {
+        "Question": "What time does the campus bus leave?",
+        "Without retrieval": "Unknown",
+        "With retrieval": "Unknown"
+      }
+    ],
+    "cutoff": [
+      {
+        "Cutoff": 0.4,
+        "Bus query answer": "The library opens at 8 am and closes at 6 pm from Monday to Friday."
+      },
+      {
+        "Cutoff": 0.5,
+        "Bus query answer": "Unknown"
+      }
+    ]
+  },
+  "figures": [
+    "interface",
+    "chat"
+  ],
+  "findings": {
+    "A": "The prompt puts the retrieved text beside the question. The extractor compares complete rules with the question and quotes the closest rule if its score reaches 0.50.",
+    "B": "The chat shows the answer and the matching chunk numbers, scores and source text. The screenshot shows the attendance question.",
+    "C": "Without retrieved text the extractor always says Unknown. It got 2/5 correct that way and 5/5 with retrieval. For the bus question at 0.40 it returned \u2018The library opens at 8 am and closes at 6 pm from Monday to Friday.\u2019. At 0.50 it returned \u2018Unknown\u2019."
+  },
+  "correct": 5,
+  "baseline_correct": 2,
+  "questions": 5,
+  "conclusion": "The handbook gives no bus schedule. Raising the cutoff rejected an unrelated rule in this test. I would test more questions outside the handbook and split on rule boundaries to avoid cutting sentences."
+}

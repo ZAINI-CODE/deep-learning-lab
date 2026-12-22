@@ -1,0 +1,69 @@
+Cleaning, encoding and scaling the Titanic data
+---
+Clean the Titanic data. Find and cap fare outliers, add family size, encode categories and scale the 80/20 split without test leakage.
+---
+Use the raw Titanic records. Split after removing duplicate rows so the test data cannot influence any estimated cleaning values.
+---
+Duplicates and missing values|Fare limits using the IQR|Family size, one-hot encoding and scaling
+---
+scikit-learn
+---
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import confusion_matrix
+---
+df = sns.load_dataset("titanic")
+clean = df.drop_duplicates().drop(columns=["deck"])
+cols = ["pclass", "age", "sibsp", "parch", "fare", "sex", "embarked"]
+X = clean[cols]
+y = clean["survived"]
+train, test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)
+age = train.age.median()
+port = train.embarked.mode()[0]
+print(len(df), len(clean), age, port)
+print(X.isna().sum())
+for part in [train, test]:
+    part["age"] = part.age.fillna(age)
+    part["embarked"] = part.embarked.fillna(port)
+assert not pd.concat([train,test]).isna().any().any()
+filled = pd.concat([train, test])
+table("cleaning", [["Rows",len(df),len(clean),len(clean)],["Missing age",df.age.isna().sum(),X.age.isna().sum(),filled.age.isna().sum()],
+                   ["Missing port",df.embarked.isna().sum(),X.embarked.isna().sum(),filled.embarked.isna().sum()]],
+      ["Check","Raw","Deduplicated","After filling"])
+finding("A", f"Removing {len(df)-len(clean)} duplicates prevents repeated rows from crossing the split. The median age of {age:g} resists extreme values. The most frequent port, {port}, fills missing codes. I dropped deck because {df.deck.isna().sum()} records have no value.")
+---
+q1, q3 = train.fare.quantile([0.25, 0.75])
+iqr = q3 - q1
+low = q1 - 1.5 * iqr
+high = q3 + 1.5 * iqr
+print(q1, q3, iqr, low, high)
+
+counts = []
+fig, axes = plt.subplots(1,2,figsize=(7,2.7))
+sns.boxplot(x=train.fare, ax=axes[0])
+for part in [train,test]:
+    counts.append(int((~part.fare.between(low, high)).sum()))
+    part["fare"] = part.fare.clip(low, high)
+sns.boxplot(x=train.fare, ax=axes[1])
+axes[0].set_title("Training fares before capping")
+axes[1].set_title("After capping")
+figure("fares")
+table("limits", list(zip(["Q1","Q3","IQR","Lower","Upper","Training outliers","Test outliers"],
+                         [q1,q3,iqr,low,high,*counts])), ["Measure","Value"])
+finding("B", f"IQR = {q3:.5f} − {q1:.5f} = {iqr:.5f}. Q1 − 1.5 × IQR and Q3 + 1.5 × IQR give {low:.6f} and {high:.6f}. I capped {sum(counts)} fares and kept every remaining record.")
+---
+for part in [train,test]:
+    part["family_size"] = part.sibsp + part.parch + 1
+train = pd.get_dummies(train, columns=["sex", "embarked"], dtype=int)
+test = pd.get_dummies(test, columns=["sex", "embarked"], dtype=int)
+test = test.reindex(columns=train.columns, fill_value=0)
+scaler = StandardScaler()
+x_train = scaler.fit_transform(train)
+x_test = scaler.transform(test)
+print(train.columns.tolist())
+print(x_train.shape, x_test.shape, y_train.shape, y_test.shape)
+table("shapes", [["Training",len(x_train),x_train.shape[1],len(y_train)],["Test",len(x_test),x_test.shape[1],len(y_test)]],["Set","Rows","Features","Labels"])
+table("features", {"Feature":train.columns,"Training mean":scaler.mean_,"Scale":scaler.scale_})
+finding("C", "Family size counts siblings or spouses, parents or children and the passenger. I encoded sex and port, aligned the test columns and excluded alive because it reveals survival.")
+conclusion = f"The training matrix has shape {x_train.shape} and the test matrix has shape {x_test.shape}. Using the training means and scales keeps test information out of preprocessing."

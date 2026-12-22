@@ -1,0 +1,68 @@
+MNIST digit recognition
+---
+Show nine MNIST digits. Check the MLP parameter count and compare batch sizes 64 and 256 over five epochs.
+---
+MNIST contains 28 by 28 grayscale images of digits 0 to 9.
+---
+Scaling and flattening|Layer sizes and parameter counts|Batch size comparison
+---
+tensorflow
+---
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.layers import Dense
+keras.backend.clear_session()
+keras.utils.set_random_seed(42)
+def curves(history, title):
+    fig, axes = plt.subplots(1, 2, figsize=(8, 2.5))
+    for ax, metric in zip(axes, ["accuracy", "loss"]):
+        epochs = range(1, len(history.epoch) + 1)
+        ax.plot(epochs, history.history[metric], label="Train")
+        ax.plot(epochs, history.history["val_" + metric], label="Validation")
+        ax.set(xlabel="Epoch", title=title + " " + metric)
+        ax.legend(fontsize=8)
+    plt.tight_layout()
+    key = title.lower().replace(" ", "_")
+    figure(key + "_curves")
+    table(key + "_history", {"epoch": list(epochs), **history.history})
+---
+import pandas as pd
+
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+x_train = x_train.reshape(-1, 784).astype("float32") / 255
+x_test = x_test.reshape(-1, 784).astype("float32") / 255
+fig, axes = plt.subplots(3, 3, figsize=(3, 3))
+for i, ax in enumerate(axes.flat):
+    ax.imshow(x_train[i].reshape(28, 28), cmap="gray")
+    ax.set_title(str(y_train[i]), fontsize=9, pad=2)
+    ax.axis("off")
+plt.tight_layout(pad=0.4)
+figure("digits")
+table("samples", {"Index": range(9), "Digit": y_train[:9]})
+finding("A", f"Dividing by 255 gives pixel values from {x_train.min():g} to {x_train.max():g}. Each training row holds {x_train.shape[1]} pixels.")
+---
+def digit_model():
+    return keras.Sequential([keras.Input((784,)), Dense(128, activation="relu"),
+                             Dense(64, activation="relu"), Dense(10, activation="softmax")])
+
+model = digit_model()
+model.summary()
+table("parameters", [["Hidden 1", "(784 + 1) × 128", 785*128],
+                     ["Hidden 2", "(128 + 1) × 64", 129*64],
+                     ["Output", "(64 + 1) × 10", 65*10]], ["Layer", "Calculation", "Parameters"])
+assert model.count_params() == 785*128 + 129*64 + 65*10
+finding("B", f"One bias per unit gives {model.count_params():,} parameters in total. The layer counts agree with the Keras summary.")
+---
+results = []
+for batch in [64, 256]:
+    keras.utils.set_random_seed(42)
+    model = digit_model()
+    model.compile("adam", "sparse_categorical_crossentropy", metrics=["accuracy"])
+    history = model.fit(x_train, y_train, epochs=5, batch_size=batch,
+                        validation_split=0.1, verbose=0)
+    curves(history, "Batch " + str(batch))
+    results.append([batch, model.evaluate(x_test, y_test, verbose=0)[1]])
+print(pd.DataFrame(results, columns=["Batch", "Test accuracy"]))
+table("comparison", results, ["Batch", "Accuracy"])
+finding("C", f"Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were {results[0][1]:.2%} for 64 and {results[1][1]:.2%} for 256.")
+conclusion = f"Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was {100*(results[0][1]-results[1][1]):.2f} percentage points."

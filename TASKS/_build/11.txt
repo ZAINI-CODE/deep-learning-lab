@@ -1,0 +1,89 @@
+Handbook retrieval with MiniLM and FAISS
+---
+Split a sample handbook into overlapping chunks. Compare three questions with MiniLM and use FAISS to find the top three attendance matches.
+---
+Ten fictional handbook rules and three questions about attendance, library hours and fees. These are examples for the lab.
+---
+Overlapping text chunks|Embeddings and cosine similarity|Top three attendance matches
+---
+faiss-cpu onnxruntime tokenizers huggingface-hub scikit-learn
+---
+
+---
+import faiss
+import onnxruntime as ort
+from tokenizers import Tokenizer
+from huggingface_hub import hf_hub_download
+from sklearn.preprocessing import normalize
+
+handbook = """Students need a minimum attendance of 75% in each course to sit the final exam.
+Report attendance errors to your teacher within seven days.
+Pay the semester fee by 10 September and keep the receipt for registration.
+The library opens at 8 am and closes at 6 pm from Monday to Friday.
+Students may borrow two library books at a time for up to fourteen days.
+Carry your student card and show it at the main gate when you enter campus.
+Hostel residents must return by 9 pm unless the warden approves a late pass.
+Submit lab work through the course portal before midnight on the due date.
+Ask the exam office for a grade review within five days of the result.
+To drop a course, give a signed form to the registrar by the end of week two."""
+
+chunks = []
+for start in range(0, len(handbook), 250):
+    chunks.append(handbook[start:start+300])
+    if start + 300 >= len(handbook):
+        break
+print(len(chunks))
+print(chunks[0])
+print(chunks[1])
+table("rules", {"Rule":handbook.splitlines()})
+table("chunks", {"Chunk":range(1,len(chunks)+1),"Text":chunks})
+finding("A", f"A step of 250 characters leaves 50 shared characters in adjacent 300-character windows. The handbook produced {len(chunks)} chunks.")
+---
+repo = "sentence-transformers/all-MiniLM-L6-v2"
+def model_file(name):
+    cache = os.getenv("LAB_ASSETS")
+    if cache and (Path(cache) / name).exists():
+        return str(Path(cache) / name)
+    return hf_hub_download(repo, name)
+
+tokenizer = Tokenizer.from_file(model_file("tokenizer.json"))
+tokenizer.enable_padding()
+tokenizer.enable_truncation(max_length=256)
+session = ort.InferenceSession(model_file("onnx/model.onnx"),
+                               providers=["CPUExecutionProvider"])
+
+def embed(texts):
+    tokens = tokenizer.encode_batch(texts)
+    ids = np.array([t.ids for t in tokens], dtype=np.int64)
+    mask = np.array([t.attention_mask for t in tokens], dtype=np.int64)
+    inputs = {"input_ids": ids, "attention_mask": mask, "token_type_ids": np.zeros_like(ids)}
+    words = session.run(None, inputs)[0]
+    average = (words * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1, keepdims=True)
+    return normalize(average.astype("float32"))
+
+questions = ["What is the minimum attendance required?", "When does the library close?",
+             "When is the semester fee due?"]
+vectors = embed(chunks)
+scores = embed(questions) @ vectors.T
+plt.figure(figsize=(8, 2.4))
+sns.heatmap(scores, annot=True, fmt=".3f", cmap="Blues", yticklabels=questions,
+            xticklabels=range(1, len(chunks)+1), cbar=False)
+plt.yticks(rotation=0)
+plt.xlabel("Chunk")
+plt.tight_layout()
+figure("similarity")
+table("scores",pd.DataFrame(scores,columns=["Chunk 1","Chunk 2","Chunk 3"]).assign(Question=questions))
+finding("B", f"MiniLM produced {vectors.shape[1]} values per chunk. The dot product of normalized vectors equals cosine similarity. Larger scores mean closer matches.")
+---
+index = faiss.IndexFlatIP(vectors.shape[1])
+index.add(vectors)
+def retrieve(question):
+    scores, ids = index.search(embed([question]), 3)
+    return [(int(i)+1, float(s), chunks[i]) for i, s in zip(ids[0], scores[0])]
+
+for number, score, chunk in retrieve(questions[0]):
+    print(number, round(score, 4), chunk)
+hits = retrieve(questions[0])
+table("retrieval",hits,["Chunk","Score","Text"])
+finding("C", f"Chunk {hits[0][0]} ranked first with score {hits[0][1]:.4f}. Only the first chunk contains the attendance percentage.")
+conclusion = "The sample rule requires 75% attendance. Asking for three matches returns every chunk here, so the other two are not evidence for the answer."

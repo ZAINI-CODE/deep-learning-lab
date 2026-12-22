@@ -1,0 +1,265 @@
+{
+  "task": 4,
+  "title": "Binary classification and decision thresholds",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0",
+    "scikit-learn": "1.7.2"
+  },
+  "tables": {
+    "classes": [
+      {
+        "Class": "Benign",
+        "Total": 357,
+        "Training": 285,
+        "Test": 72
+      },
+      {
+        "Class": "Malignant",
+        "Total": 212,
+        "Training": 170,
+        "Test": 42
+      }
+    ],
+    "tumour_history": [
+      {
+        "epoch": 1,
+        "accuracy": 0.659340679645538,
+        "loss": 0.709844887256622,
+        "val_accuracy": 0.747252762317658,
+        "val_loss": 0.592312216758728
+      },
+      {
+        "epoch": 2,
+        "accuracy": 0.815934062004089,
+        "loss": 0.499559223651886,
+        "val_accuracy": 0.868131875991821,
+        "val_loss": 0.434490412473679
+      },
+      {
+        "epoch": 3,
+        "accuracy": 0.909340679645538,
+        "loss": 0.357584446668625,
+        "val_accuracy": 0.901098906993866,
+        "val_loss": 0.323366284370422
+      },
+      {
+        "epoch": 4,
+        "accuracy": 0.947802186012268,
+        "loss": 0.266291558742523,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.253209054470062
+      },
+      {
+        "epoch": 5,
+        "accuracy": 0.958791196346283,
+        "loss": 0.206423223018646,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.211297586560249
+      },
+      {
+        "epoch": 6,
+        "accuracy": 0.964285731315613,
+        "loss": 0.166572213172913,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.184669375419617
+      },
+      {
+        "epoch": 7,
+        "accuracy": 0.97252744436264,
+        "loss": 0.138915970921516,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.16631492972374
+      },
+      {
+        "epoch": 8,
+        "accuracy": 0.975274741649628,
+        "loss": 0.119392387568951,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.153616443276405
+      },
+      {
+        "epoch": 9,
+        "accuracy": 0.97802197933197,
+        "loss": 0.105083130300045,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.144651412963867
+      },
+      {
+        "epoch": 10,
+        "accuracy": 0.989010989665985,
+        "loss": 0.094347283244133,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.137852117419243
+      },
+      {
+        "epoch": 11,
+        "accuracy": 0.989010989665985,
+        "loss": 0.085918217897415,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.13247911632061
+      },
+      {
+        "epoch": 12,
+        "accuracy": 0.991758227348328,
+        "loss": 0.079090408980846,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.128274649381638
+      },
+      {
+        "epoch": 13,
+        "accuracy": 0.991758227348328,
+        "loss": 0.073482505977154,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.124822713434696
+      },
+      {
+        "epoch": 14,
+        "accuracy": 0.991758227348328,
+        "loss": 0.068790800869465,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.12187872081995
+      },
+      {
+        "epoch": 15,
+        "accuracy": 0.991758227348328,
+        "loss": 0.064716644585133,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.11962816119194
+      },
+      {
+        "epoch": 16,
+        "accuracy": 0.991758227348328,
+        "loss": 0.061039179563522,
+        "val_accuracy": 0.934065937995911,
+        "val_loss": 0.117931105196476
+      },
+      {
+        "epoch": 17,
+        "accuracy": 0.991758227348328,
+        "loss": 0.057826232165098,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.116568304598331
+      },
+      {
+        "epoch": 18,
+        "accuracy": 0.99450546503067,
+        "loss": 0.05496659502387,
+        "val_accuracy": 0.95604395866394,
+        "val_loss": 0.115282580256462
+      },
+      {
+        "epoch": 19,
+        "accuracy": 0.99450546503067,
+        "loss": 0.052387066185474,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.114139124751091
+      },
+      {
+        "epoch": 20,
+        "accuracy": 0.99450546503067,
+        "loss": 0.050120212137699,
+        "val_accuracy": 0.945054948329926,
+        "val_loss": 0.11322008818388
+      }
+    ],
+    "report_0.5": [
+      {
+        "Class": "Benign",
+        "precision": 0.959459459459459,
+        "recall": 0.986111111111111,
+        "f1-score": 0.972602739726027,
+        "support": 72.0
+      },
+      {
+        "Class": "Malignant",
+        "precision": 0.975,
+        "recall": 0.928571428571429,
+        "f1-score": 0.951219512195122,
+        "support": 42.0
+      },
+      {
+        "Class": "macro avg",
+        "precision": 0.96722972972973,
+        "recall": 0.95734126984127,
+        "f1-score": 0.961911125960575,
+        "support": 114.0
+      },
+      {
+        "Class": "weighted avg",
+        "precision": 0.965184921763869,
+        "recall": 0.964912280701754,
+        "f1-score": 0.964724708530431,
+        "support": 114.0
+      }
+    ],
+    "report_0.3": [
+      {
+        "Class": "Benign",
+        "precision": 0.972222222222222,
+        "recall": 0.972222222222222,
+        "f1-score": 0.972222222222222,
+        "support": 72.0
+      },
+      {
+        "Class": "Malignant",
+        "precision": 0.952380952380952,
+        "recall": 0.952380952380952,
+        "f1-score": 0.952380952380952,
+        "support": 42.0
+      },
+      {
+        "Class": "macro avg",
+        "precision": 0.962301587301587,
+        "recall": 0.962301587301587,
+        "f1-score": 0.962301587301587,
+        "support": 114.0
+      },
+      {
+        "Class": "weighted avg",
+        "precision": 0.964912280701754,
+        "recall": 0.964912280701754,
+        "f1-score": 0.964912280701754,
+        "support": 114.0
+      }
+    ],
+    "thresholds": [
+      {
+        "Cutoff": 0.5,
+        "TN": 71,
+        "FP": 1,
+        "FN": 3,
+        "TP": 39,
+        "Recall": 0.928571428571429
+      },
+      {
+        "Cutoff": 0.3,
+        "TN": 70,
+        "FP": 2,
+        "FN": 2,
+        "TP": 40,
+        "Recall": 0.952380952380952
+      }
+    ]
+  },
+  "figures": [
+    "tumour_curves",
+    "threshold_0.5",
+    "threshold_0.3"
+  ],
+  "findings": {
+    "A": "Stratification preserves class proportions. The scaler uses the training means and standard deviations for both sets.",
+    "B": "The model uses 32 and 16 ReLU units, then a sigmoid. It minimizes binary cross-entropy. I reserved 20% of the training split for validation.",
+    "C": "Lowering the cutoff changed malignant recall from 92.86% to 95.24%. False alarms changed from 1 to 2."
+  },
+  "accuracy": {
+    "0.5": 0.9649122807017544,
+    "0.3": 0.9649122807017544
+  },
+  "conclusion": "For this test set I would use 0.3. It caught 40 malignant cases and missed 2. I prioritized recall and used fewer false alarms to break a tie."
+}

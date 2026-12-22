@@ -1,0 +1,91 @@
+Fashion-MNIST with a CNN and an MLP
+---
+Compare a CNN and an MLP on Fashion-MNIST after five epochs. Which classes does the CNN mix up most? Show five mistakes.
+---
+Fashion-MNIST has 60,000 training and 10,000 test images in ten clothing classes.
+---
+Image preparation and CNN|Five training epochs|Confusion matrix and five mistakes
+---
+tensorflow scikit-learn
+---
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.layers import Dense
+keras.backend.clear_session()
+keras.utils.set_random_seed(42)
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import confusion_matrix
+from tensorflow.keras.layers import Conv2D, MaxPooling2D
+def curves(history, title):
+    fig, axes = plt.subplots(1, 2, figsize=(8, 2.5))
+    for ax, metric in zip(axes, ["accuracy", "loss"]):
+        epochs = range(1, len(history.epoch) + 1)
+        ax.plot(epochs, history.history[metric], label="Train")
+        ax.plot(epochs, history.history["val_" + metric], label="Validation")
+        ax.set(xlabel="Epoch", title=title + " " + metric)
+        ax.legend(fontsize=8)
+    plt.tight_layout()
+    key = title.lower().replace(" ", "_")
+    figure(key + "_curves")
+    table(key + "_history", {"epoch": list(epochs), **history.history})
+---
+from tensorflow.keras.layers import Flatten
+import seaborn as sns
+
+keras.utils.set_random_seed(42)
+(x_train, y_train), (x_test, y_test) = keras.datasets.fashion_mnist.load_data()
+x_train = x_train.reshape(-1, 28, 28, 1).astype("float32") / 255
+x_test = x_test.reshape(-1, 28, 28, 1).astype("float32") / 255
+cnn = keras.Sequential([
+    keras.Input((28, 28, 1)), Conv2D(8, 3, activation="relu"), MaxPooling2D(2),
+    Conv2D(16, 3, activation="relu"), MaxPooling2D(2), Flatten(),
+    Dense(64, activation="relu"), Dense(10, activation="softmax")
+])
+cnn.summary()
+table("layers", [[l.name, str(l.output.shape[1:]), l.count_params()] for l in cnn.layers],
+      ["Layer", "Output", "Parameters"])
+finding("A", f"Each image has shape {x_train.shape[1:]}. Two convolution and pooling blocks reduce it to a 5 by 5 map with 16 channels before flattening.")
+---
+mlp = keras.Sequential([keras.Input((28, 28, 1)), Flatten(),
+                        Dense(64, activation="relu"), Dense(10, activation="softmax")])
+results = []
+for name, net in [("CNN", cnn), ("MLP", mlp)]:
+    net.compile("adam", "sparse_categorical_crossentropy", metrics=["accuracy"])
+    history = net.fit(x_train, y_train, validation_split=0.1, epochs=5,
+                      batch_size=128, verbose=0)
+    curves(history, name)
+    results.append([name, net.count_params(), net.evaluate(x_test, y_test, verbose=0)[1]])
+print(pd.DataFrame(results, columns=["Model", "Parameters", "Test accuracy"]))
+table("comparison", results, ["Model", "Parameters", "Accuracy"])
+gap = 100 * (results[0][2] - results[1][2])
+finding("B", f"Both models used 54,000 training and 6,000 validation images. The CNN scored {results[0][2]:.2%} and the MLP scored {results[1][2]:.2%} on the test set.")
+---
+names = ["T-shirt", "Trouser", "Pullover", "Dress", "Coat", "Sandal", "Shirt",
+         "Sneaker", "Bag", "Ankle boot"]
+pred = cnn.predict(x_test, verbose=0).argmax(axis=1)
+cm = confusion_matrix(y_test, pred)
+plt.figure(figsize=(8, 5))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", xticklabels=names,
+            yticklabels=names, cbar=False)
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.tight_layout()
+figure("confusion")
+pairs = cm + cm.T
+np.fill_diagonal(pairs, 0)
+i, j = np.unravel_index(pairs.argmax(), pairs.shape)
+print(names[i], names[j], pairs[i, j], cm[i, j], cm[j, i])
+
+wrong = np.where(pred != y_test)[0]
+fig, axes = plt.subplots(1, 5, figsize=(8, 2))
+for ax, idx in zip(axes, wrong[:5]):
+    ax.imshow(x_test[idx, :, :, 0], cmap="gray")
+    ax.set_title("True " + names[y_test[idx]] + "\nPred " + names[pred[idx]], fontsize=9)
+    ax.axis("off")
+plt.tight_layout()
+figure("mistakes")
+table("confusion", pd.DataFrame(cm, columns=names).assign(Actual=names))
+table("mistakes", [[int(k), names[y_test[k]], names[pred[k]]] for k in wrong[:5]], ["Index", "Actual", "Predicted"])
+finding("C", f"The most confused pair was {names[i]} and {names[j]}. The CNN made {cm[i,j]} errors in one direction and {cm[j,i]} in the other, for {pairs[i,j]} in total.")
+conclusion = f"The CNN used {cnn.count_params():,} parameters compared with {mlp.count_params():,} in the MLP. The difference in test accuracy (CNN minus MLP) was {gap:.2f} percentage points."

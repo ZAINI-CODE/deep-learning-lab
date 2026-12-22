@@ -1,0 +1,36 @@
+import os
+import json
+import platform
+import zipfile
+from pathlib import Path
+from importlib.metadata import version
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+root = Path("outputs")
+for folder in ["figures", "tables"]:
+    (root / folder).mkdir(parents=True, exist_ok=True)
+
+metrics = {"task": task, "title": title, "python": platform.python_version(),
+           "platform": platform.system(), "packages": {p: version(p) for p in packages},
+           "tables": {}, "figures": [], "findings": {}}
+
+def table(name, data, columns=None):
+    frame = pd.DataFrame(data, columns=columns)
+    frame.to_csv(root / "tables" / (name + ".csv"), index=False)
+    metrics["tables"][name] = json.loads(frame.to_json(orient="records", double_precision=15))
+    print(frame.head(15).to_string(index=False))
+
+def figure(name):
+    plt.tight_layout()
+    plt.savefig(root / "figures" / (name + ".png"), dpi=145, bbox_inches="tight")
+    metrics["figures"].append(name)
+    plt.show()
+    plt.close()
+
+def finding(part, text):
+    metrics["findings"][part] = text
+    print(text)
+

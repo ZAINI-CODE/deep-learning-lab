@@ -1,0 +1,8 @@
+Layer,Output,Parameters
+conv2d,"(26, 26, 8)",80
+max_pooling2d,"(13, 13, 8)",0
+conv2d_1,"(11, 11, 16)",1168
+max_pooling2d_1,"(5, 5, 16)",0
+flatten,"(400,)",0
+dense,"(64,)",25664
+dense_1,"(10,)",650

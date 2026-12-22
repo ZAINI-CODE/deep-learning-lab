@@ -1,0 +1,56 @@
+Exploring Titanic passenger records
+---
+Explore the Titanic data. Check missing values and duplicates, plot the distributions and survival rates, and find five cleaning steps.
+---
+The Seaborn Titanic table describes passengers, fares and survival. Look for patterns before preparing a model.
+---
+Data quality and summary|Distributions and survival rates|Correlation and cleaning plan
+---
+
+---
+
+---
+df = sns.load_dataset("titanic")
+print(df.shape)
+df.info()
+print(df.describe().T.round(2).to_string())
+print(df.isna().sum())
+print("Duplicates", df.duplicated().sum())
+table("columns", {"Column":df.columns,"Type":df.dtypes.astype(str).values,
+                  "Present":df.count().values,"Missing":df.isna().sum().values})
+table("summary", df.describe().T.rename_axis("Variable").reset_index())
+metrics["duplicates"] = int(df.duplicated().sum())
+finding("A", f"The table has {len(df)} rows and {len(df.columns)} columns. There are {metrics['duplicates']} duplicates. Only {df.deck.count()} rows have a deck. The mean fare of {df.fare.mean():.2f} is above the median of {df.fare.median():.2f}.")
+---
+fig, axes = plt.subplots(2, 2, figsize=(8, 5))
+sns.histplot(data=df, x="age", bins=20, ax=axes[0, 0])
+sns.histplot(data=df, x="fare", bins=30, ax=axes[0, 1])
+sns.countplot(data=df, x="class", ax=axes[1, 0])
+sns.countplot(data=df, x="sex", ax=axes[1, 1])
+plt.tight_layout()
+figure("distributions")
+
+fig, axes = plt.subplots(1, 2, figsize=(8, 2.6))
+for ax, col in zip(axes, ["sex", "class"]):
+    rates = df.groupby(col, observed=True)["survived"].mean()
+    print(rates)
+    ax.bar(rates.index.astype(str), rates * 100)
+    ax.set(ylim=(0, 100), ylabel="Survival (%)")
+plt.tight_layout()
+figure("survival")
+groups = [[col, str(name), len(g), g.survived.mean()] for col in ["sex","class"]
+          for name,g in df.groupby(col, observed=True)]
+table("rates",groups,["Group","Value","Passengers","Survival"])
+sex = df.groupby("sex").survived.mean()
+cls = df.groupby("class",observed=True).survived.mean()
+finding("B", f"The median age is {df.age.median():g}. Most fares are below 50. Third class is largest with {(df.pclass==3).sum()} passengers. There are {(df.sex=='male').sum()} men. Survival was {sex.female:.1%} for women and {sex.male:.1%} for men. First class had {cls.First:.1%} survival against {cls.Third:.1%} in third class.")
+---
+plt.figure(figsize=(6, 3.6))
+sns.heatmap(df.select_dtypes("number").corr(), annot=True, fmt=".2f",
+            cmap="coolwarm", center=0, vmin=-1, vmax=1)
+plt.tight_layout()
+figure("correlation")
+corr = df.select_dtypes("number").corr()
+table("correlations",corr.rename_axis("Field").reset_index())
+finding("C", f"Fare and class number have correlation {corr.loc['fare','pclass']:.2f}. The lower class numbers generally have higher fares.")
+conclusion = "1. Remove duplicate rows. 2. Fill age gaps with the training median. 3. Use the most common training port for missing codes. 4. Drop deck because most entries are missing. 5. Cap extreme fares using the training quartiles."

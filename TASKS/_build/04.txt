@@ -1,0 +1,78 @@
+Binary classification and decision thresholds
+---
+Predict malignant tumours. Compare recall, confusion matrices and classification reports at thresholds 0.5 and 0.3.
+---
+Wisconsin breast cancer measurements. Malignant is class 1. The exercise gives priority to avoiding missed cases.
+---
+Split and scaling|Sigmoid classifier|Recall at two thresholds
+---
+tensorflow scikit-learn
+---
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.layers import Dense
+keras.backend.clear_session()
+keras.utils.set_random_seed(42)
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import confusion_matrix
+def curves(history, title):
+    fig, axes = plt.subplots(1, 2, figsize=(8, 2.5))
+    for ax, metric in zip(axes, ["accuracy", "loss"]):
+        epochs = range(1, len(history.epoch) + 1)
+        ax.plot(epochs, history.history[metric], label="Train")
+        ax.plot(epochs, history.history["val_" + metric], label="Validation")
+        ax.set(xlabel="Epoch", title=title + " " + metric)
+        ax.legend(fontsize=8)
+    plt.tight_layout()
+    key = title.lower().replace(" ", "_")
+    figure(key + "_curves")
+    table(key + "_history", {"epoch": list(epochs), **history.history})
+---
+from sklearn.datasets import load_breast_cancer
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import confusion_matrix, classification_report
+
+keras.utils.set_random_seed(42)
+data = load_breast_cancer()
+y = 1 - data.target
+print("Benign, malignant", np.bincount(y))
+x_train, x_test, y_train, y_test = train_test_split(
+    data.data, y, test_size=0.2, stratify=y, random_state=42)
+scaler = StandardScaler()
+x_train = scaler.fit_transform(x_train)
+x_test = scaler.transform(x_test)
+table("classes", {"Class":["Benign","Malignant"],"Total":np.bincount(y),"Training":np.bincount(y_train),"Test":np.bincount(y_test)})
+finding("A", "Stratification preserves class proportions. The scaler uses the training means and standard deviations for both sets.")
+---
+model = keras.Sequential([keras.Input((30,)), Dense(32, activation="relu"),
+                          Dense(16, activation="relu"), Dense(1, activation="sigmoid")])
+model.compile("adam", "binary_crossentropy", metrics=["accuracy"])
+history = model.fit(x_train, y_train, epochs=20, validation_split=0.2, verbose=0)
+curves(history, "Tumour")
+finding("B", "The model uses 32 and 16 ReLU units, then a sigmoid. It minimizes binary cross-entropy. I reserved 20% of the training split for validation.")
+---
+results = []
+prob = model(x_test).numpy().ravel()
+for threshold in [0.5, 0.3]:
+    pred = (prob >= threshold).astype(int)
+    print(threshold, confusion_matrix(y_test, pred))
+    print(classification_report(y_test, pred, target_names=["Benign", "Malignant"], digits=3))
+    tn, fp, fn, tp = confusion_matrix(y_test, pred).ravel()
+    results.append([threshold, tn, fp, fn, tp, tp/(tp+fn)])
+    report = classification_report(y_test, pred, target_names=["Benign","Malignant"], output_dict=True)
+    metrics.setdefault("accuracy", {})[str(threshold)] = report.pop("accuracy")
+    table("report_" + str(threshold), pd.DataFrame(report).T.rename_axis("Class").reset_index())
+    plt.figure(figsize=(4, 2.6))
+    sns.heatmap([[tn,fp],[fn,tp]], fmt="d", annot=True, cmap="Blues", cbar=False,
+                xticklabels=["Benign","Malignant"], yticklabels=["Benign","Malignant"])
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    plt.title(f"Threshold {threshold}")
+    figure("threshold_" + str(threshold))
+table("thresholds", results, ["Cutoff","TN","FP","FN","TP","Recall"])
+first, second = results
+finding("C", f"Lowering the cutoff changed malignant recall from {first[5]:.2%} to {second[5]:.2%}. False alarms changed from {first[2]} to {second[2]}.")
+best = max(results, key=lambda r: (r[5], -r[2]))
+conclusion = f"For this test set I would use {best[0]}. It caught {best[4]} malignant cases and missed {best[3]}. I prioritized recall and used fewer false alarms to break a tie."
+

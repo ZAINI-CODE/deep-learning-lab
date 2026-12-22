@@ -1,0 +1,310 @@
+{
+  "task": 7,
+  "title": "Fashion-MNIST with a CNN and an MLP",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tensorflow": "2.20.0",
+    "scikit-learn": "1.7.2"
+  },
+  "tables": {
+    "layers": [
+      {
+        "Layer": "conv2d",
+        "Output": "(26, 26, 8)",
+        "Parameters": 80
+      },
+      {
+        "Layer": "max_pooling2d",
+        "Output": "(13, 13, 8)",
+        "Parameters": 0
+      },
+      {
+        "Layer": "conv2d_1",
+        "Output": "(11, 11, 16)",
+        "Parameters": 1168
+      },
+      {
+        "Layer": "max_pooling2d_1",
+        "Output": "(5, 5, 16)",
+        "Parameters": 0
+      },
+      {
+        "Layer": "flatten",
+        "Output": "(400,)",
+        "Parameters": 0
+      },
+      {
+        "Layer": "dense",
+        "Output": "(64,)",
+        "Parameters": 25664
+      },
+      {
+        "Layer": "dense_1",
+        "Output": "(10,)",
+        "Parameters": 650
+      }
+    ],
+    "cnn_history": [
+      {
+        "epoch": 1,
+        "accuracy": 0.739222228527069,
+        "loss": 0.722849607467651,
+        "val_accuracy": 0.819000005722046,
+        "val_loss": 0.480277061462402
+      },
+      {
+        "epoch": 2,
+        "accuracy": 0.835555553436279,
+        "loss": 0.453253895044327,
+        "val_accuracy": 0.848333358764648,
+        "val_loss": 0.413164496421814
+      },
+      {
+        "epoch": 3,
+        "accuracy": 0.852777779102326,
+        "loss": 0.405489683151245,
+        "val_accuracy": 0.861999988555908,
+        "val_loss": 0.382435113191605
+      },
+      {
+        "epoch": 4,
+        "accuracy": 0.86383330821991,
+        "loss": 0.376053720712662,
+        "val_accuracy": 0.870166659355164,
+        "val_loss": 0.360282152891159
+      },
+      {
+        "epoch": 5,
+        "accuracy": 0.870962977409363,
+        "loss": 0.354162395000458,
+        "val_accuracy": 0.875333309173584,
+        "val_loss": 0.341845750808716
+      }
+    ],
+    "mlp_history": [
+      {
+        "epoch": 1,
+        "accuracy": 0.79581481218338,
+        "loss": 0.605102300643921,
+        "val_accuracy": 0.834666669368744,
+        "val_loss": 0.462814748287201
+      },
+      {
+        "epoch": 2,
+        "accuracy": 0.850851833820343,
+        "loss": 0.432131052017212,
+        "val_accuracy": 0.852166652679443,
+        "val_loss": 0.412049382925034
+      },
+      {
+        "epoch": 3,
+        "accuracy": 0.863388895988464,
+        "loss": 0.391536682844162,
+        "val_accuracy": 0.861000001430512,
+        "val_loss": 0.389251738786697
+      },
+      {
+        "epoch": 4,
+        "accuracy": 0.870000004768372,
+        "loss": 0.36682140827179,
+        "val_accuracy": 0.868833363056183,
+        "val_loss": 0.37089791893959
+      },
+      {
+        "epoch": 5,
+        "accuracy": 0.875685155391693,
+        "loss": 0.347929954528809,
+        "val_accuracy": 0.873499989509582,
+        "val_loss": 0.361476957798004
+      }
+    ],
+    "comparison": [
+      {
+        "Model": "CNN",
+        "Parameters": 27562,
+        "Accuracy": 0.870999991893768
+      },
+      {
+        "Model": "MLP",
+        "Parameters": 50890,
+        "Accuracy": 0.863200008869171
+      }
+    ],
+    "confusion": [
+      {
+        "T-shirt": 865,
+        "Trouser": 1,
+        "Pullover": 19,
+        "Dress": 27,
+        "Coat": 3,
+        "Sandal": 1,
+        "Shirt": 74,
+        "Sneaker": 0,
+        "Bag": 10,
+        "Ankle boot": 0,
+        "Actual": "T-shirt"
+      },
+      {
+        "T-shirt": 3,
+        "Trouser": 965,
+        "Pullover": 1,
+        "Dress": 23,
+        "Coat": 2,
+        "Sandal": 1,
+        "Shirt": 3,
+        "Sneaker": 0,
+        "Bag": 2,
+        "Ankle boot": 0,
+        "Actual": "Trouser"
+      },
+      {
+        "T-shirt": 17,
+        "Trouser": 0,
+        "Pullover": 768,
+        "Dress": 12,
+        "Coat": 92,
+        "Sandal": 0,
+        "Shirt": 106,
+        "Sneaker": 0,
+        "Bag": 5,
+        "Ankle boot": 0,
+        "Actual": "Pullover"
+      },
+      {
+        "T-shirt": 18,
+        "Trouser": 5,
+        "Pullover": 14,
+        "Dress": 907,
+        "Coat": 21,
+        "Sandal": 0,
+        "Shirt": 33,
+        "Sneaker": 0,
+        "Bag": 2,
+        "Ankle boot": 0,
+        "Actual": "Dress"
+      },
+      {
+        "T-shirt": 2,
+        "Trouser": 2,
+        "Pullover": 63,
+        "Dress": 48,
+        "Coat": 776,
+        "Sandal": 0,
+        "Shirt": 107,
+        "Sneaker": 0,
+        "Bag": 2,
+        "Ankle boot": 0,
+        "Actual": "Coat"
+      },
+      {
+        "T-shirt": 0,
+        "Trouser": 0,
+        "Pullover": 0,
+        "Dress": 1,
+        "Coat": 0,
+        "Sandal": 972,
+        "Shirt": 0,
+        "Sneaker": 17,
+        "Bag": 0,
+        "Ankle boot": 10,
+        "Actual": "Sandal"
+      },
+      {
+        "T-shirt": 174,
+        "Trouser": 1,
+        "Pullover": 80,
+        "Dress": 24,
+        "Coat": 102,
+        "Sandal": 0,
+        "Shirt": 606,
+        "Sneaker": 0,
+        "Bag": 13,
+        "Ankle boot": 0,
+        "Actual": "Shirt"
+      },
+      {
+        "T-shirt": 0,
+        "Trouser": 0,
+        "Pullover": 0,
+        "Dress": 0,
+        "Coat": 0,
+        "Sandal": 30,
+        "Shirt": 0,
+        "Sneaker": 946,
+        "Bag": 1,
+        "Ankle boot": 23,
+        "Actual": "Sneaker"
+      },
+      {
+        "T-shirt": 1,
+        "Trouser": 1,
+        "Pullover": 10,
+        "Dress": 3,
+        "Coat": 6,
+        "Sandal": 2,
+        "Shirt": 10,
+        "Sneaker": 5,
+        "Bag": 962,
+        "Ankle boot": 0,
+        "Actual": "Bag"
+      },
+      {
+        "T-shirt": 0,
+        "Trouser": 0,
+        "Pullover": 0,
+        "Dress": 0,
+        "Coat": 0,
+        "Sandal": 11,
+        "Shirt": 0,
+        "Sneaker": 45,
+        "Bag": 1,
+        "Ankle boot": 943,
+        "Actual": "Ankle boot"
+      }
+    ],
+    "mistakes": [
+      {
+        "Index": 17,
+        "Actual": "Coat",
+        "Predicted": "Shirt"
+      },
+      {
+        "Index": 23,
+        "Actual": "Ankle boot",
+        "Predicted": "Sandal"
+      },
+      {
+        "Index": 25,
+        "Actual": "Coat",
+        "Predicted": "Shirt"
+      },
+      {
+        "Index": 40,
+        "Actual": "Shirt",
+        "Predicted": "T-shirt"
+      },
+      {
+        "Index": 42,
+        "Actual": "Dress",
+        "Predicted": "T-shirt"
+      }
+    ]
+  },
+  "figures": [
+    "cnn_curves",
+    "mlp_curves",
+    "confusion",
+    "mistakes"
+  ],
+  "findings": {
+    "A": "Each image has shape (28, 28, 1). Two convolution and pooling blocks reduce it to a 5 by 5 map with 16 channels before flattening.",
+    "B": "Both models used 54,000 training and 6,000 validation images. The CNN scored 87.10% and the MLP scored 86.32% on the test set.",
+    "C": "The most confused pair was T-shirt and Shirt. The CNN made 74 errors in one direction and 174 in the other, for 248 in total."
+  },
+  "conclusion": "The CNN used 27,562 parameters compared with 50,890 in the MLP. The difference in test accuracy (CNN minus MLP) was 0.78 percentage points."
+}

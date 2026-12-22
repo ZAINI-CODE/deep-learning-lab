@@ -1,0 +1,3 @@
+Layer,Calculation,Parameters
+Hidden,(13 + 1) × 16,224
+Output,(16 + 1) × 3,51

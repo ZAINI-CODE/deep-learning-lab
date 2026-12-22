@@ -1,0 +1,8 @@
+Measure,Value
+Q1,8.05
+Q3,31.854149999999997
+IQR,23.804149999999996
+Lower,-27.656224999999996
+Upper,67.560375
+Training outliers,79.0
+Test outliers,29.0

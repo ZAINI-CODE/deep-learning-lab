@@ -1,0 +1,4 @@
+Layer,Calculation,Parameters
+Hidden 1,(784 + 1) × 128,100480
+Hidden 2,(128 + 1) × 64,8256
+Output,(64 + 1) × 10,650

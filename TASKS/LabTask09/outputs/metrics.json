@@ -1,0 +1,145 @@
+{
+  "task": 9,
+  "title": "Cleaning, encoding and scaling the Titanic data",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.7.2"
+  },
+  "tables": {
+    "cleaning": [
+      {
+        "Check": "Rows",
+        "Raw": 891,
+        "Deduplicated": 784,
+        "After filling": 784
+      },
+      {
+        "Check": "Missing age",
+        "Raw": 177,
+        "Deduplicated": 106,
+        "After filling": 0
+      },
+      {
+        "Check": "Missing port",
+        "Raw": 2,
+        "Deduplicated": 2,
+        "After filling": 0
+      }
+    ],
+    "limits": [
+      {
+        "Measure": "Q1",
+        "Value": 8.05
+      },
+      {
+        "Measure": "Q3",
+        "Value": 31.854149999999997
+      },
+      {
+        "Measure": "IQR",
+        "Value": 23.804149999999996
+      },
+      {
+        "Measure": "Lower",
+        "Value": -27.656224999999996
+      },
+      {
+        "Measure": "Upper",
+        "Value": 67.560375
+      },
+      {
+        "Measure": "Training outliers",
+        "Value": 79.0
+      },
+      {
+        "Measure": "Test outliers",
+        "Value": 29.0
+      }
+    ],
+    "shapes": [
+      {
+        "Set": "Training",
+        "Rows": 627,
+        "Features": 11,
+        "Labels": 627
+      },
+      {
+        "Set": "Test",
+        "Rows": 157,
+        "Features": 11,
+        "Labels": 157
+      }
+    ],
+    "features": [
+      {
+        "Feature": "pclass",
+        "Training mean": 2.237639553429027,
+        "Scale": 0.858015687222591
+      },
+      {
+        "Feature": "age",
+        "Training mean": 29.44803827751196,
+        "Scale": 13.880725629394698
+      },
+      {
+        "Feature": "sibsp",
+        "Training mean": 0.5311004784689,
+        "Scale": 1.021416239074329
+      },
+      {
+        "Feature": "parch",
+        "Training mean": 0.411483253588517,
+        "Scale": 0.85077816015089
+      },
+      {
+        "Feature": "fare",
+        "Training mean": 25.444887759170655,
+        "Scale": 20.839058893779388
+      },
+      {
+        "Feature": "family_size",
+        "Training mean": 1.942583732057416,
+        "Scale": 1.560033642929497
+      },
+      {
+        "Feature": "sex_female",
+        "Training mean": 0.365231259968102,
+        "Scale": 0.48149494982836
+      },
+      {
+        "Feature": "sex_male",
+        "Training mean": 0.634768740031898,
+        "Scale": 0.48149494982836
+      },
+      {
+        "Feature": "embarked_C",
+        "Training mean": 0.200956937799043,
+        "Scale": 0.40071591801359
+      },
+      {
+        "Feature": "embarked_Q",
+        "Training mean": 0.07177033492823,
+        "Scale": 0.258107252808826
+      },
+      {
+        "Feature": "embarked_S",
+        "Training mean": 0.727272727272727,
+        "Scale": 0.445361771415123
+      }
+    ]
+  },
+  "figures": [
+    "fares"
+  ],
+  "findings": {
+    "A": "Removing 107 duplicates prevents repeated rows from crossing the split. The median age of 28 resists extreme values. The most frequent port, S, fills missing codes. I dropped deck because 688 records have no value.",
+    "B": "IQR = 31.85415 \u2212 8.05000 = 23.80415. Q1 \u2212 1.5 \u00d7 IQR and Q3 + 1.5 \u00d7 IQR give -27.656225 and 67.560375. I capped 108 fares and kept every remaining record.",
+    "C": "Family size counts siblings or spouses, parents or children and the passenger. I encoded sex and port, aligned the test columns and excluded alive because it reveals survival."
+  },
+  "conclusion": "The training matrix has shape (627, 11) and the test matrix has shape (157, 11). Using the training means and scales keeps test information out of preprocessing."
+}
