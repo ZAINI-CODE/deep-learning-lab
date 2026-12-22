@@ -5,6 +5,8 @@ Department of Computer Science, Lahore Garrison University
 
 These 12 independent exercises cover neural networks, data preparation and a handbook search tool. Each folder includes an executed notebook, a Word report and the underlying results. The [official task sheet](TASKS/DL%20Lab%20Tasks.pdf) defines the questions.
 
+[Combined Word report](All%20Lab%20Reports.docx) · [Colab execution times](TASKS/colab-runs.csv) · [Verification results](TASKS/verification.csv)
+
 ## Task index
 
 Choose a task number to browse its files. Open **Word** or **ZIP** and select **Download raw file** on GitHub. The ZIP contains the output folder only. Use **Code → Download ZIP** on the repository home page for the entire project.
@@ -26,15 +28,17 @@ Choose a task number to browse its files. Open **Word** or **ZIP** and select **
 
 ## Selected results
 
-The single neuron classified 86 of 100 test points correctly. The MLP got 98 right. The black contour marks the decision boundary in each plot.
+With 400 points for training and 100 for testing, the single neuron scored 86.0%. The hidden layer bent the boundary around the moons and scored 98.0%.
 
 ![Decision boundaries for the same two moons](docs/images/boundaries.png)
 
-On MNIST, batch sizes 64 and 256 reached 97.38% and 96.94% test accuracy. On Fashion-MNIST, the CNN reached 87.10% with 27,562 parameters. The MLP reached 86.32% with 50,890. The CNN confused shirts and T-shirts 248 times in total.
+On MNIST, both batch sizes used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 96.96% for 64 and 96.93% for 256.
+
+On Fashion-MNIST, both models used 54,000 training and 6,000 validation images. The CNN scored 87.00% and the MLP scored 86.31% on the test set. The most confused pair was T-shirt and Shirt. The CNN made 68 errors in one direction and 174 in the other, for 242 in total.
 
 ![Five Fashion-MNIST mistakes with both labels](docs/images/mistakes.png)
 
-For Task 4, changing the cutoff from 0.5 to 0.3 reduced missed malignant cases from three to two. False alarms rose from one to two. This is a classroom experiment on one split.
+Lowering the cutoff changed malignant recall from 92.86% to 95.24%. False alarms changed from 1 to 2. This is a classroom exercise.
 
 The handbook example uses ten fictional rules. The first chunk contains the attendance rule. The chatbot answered all three supported questions and returned Unknown for the other two. Its no-retrieval baseline always returns Unknown.
 
@@ -42,7 +46,7 @@ The handbook example uses ten fictional rules. The first chunk contains the atte
 
 ## Install and run
 
-The individual notebooks ran on Windows with Python 3.12.16 and CPU TensorFlow. Use a 64-bit Python 3.12 environment. No GPU or paid model API is required. Start in the repository root.
+The submitted notebooks ran in Google Colab with Python 3.13.18. Each ran from its first cell in an independent Jupyter kernel via nbclient. The following setup is for local reruns. Use a 64-bit Python 3.12 environment. No GPU or paid model API is required. Start in the repository root.
 
 ```powershell
 python -m venv .venv
@@ -53,7 +57,7 @@ python -m jupyter lab
 
 On Linux, activate the environment with `source .venv/bin/activate`. For the screenshots in Tasks 6 and 12, Windows uses installed Microsoft Edge. On Linux install the Playwright browser with `python -m playwright install --with-deps chromium` before running those tasks.
 
-Open the notebook in its own task directory and run all cells in order. Each run writes relative to the working directory. Keep a copy of the saved run before replacing it. Task 12 starts a local Gradio server and uses a browser to capture an answer. Stop the kernel when finished. Use the local setup for screenshot tasks.
+Open the notebook in its own task directory and run all cells in order. Each run writes relative to the working directory. Keep a copy of the saved run before replacing it. Task 12 starts a local Gradio server and uses a browser to capture an answer. Stop the kernel when finished.
 
 Keras loads MNIST and Fashion-MNIST. Seaborn loads Titanic. Scikit-learn supplies the other datasets and simulations. Tasks 11 and 12 use the tokenizer and ONNX weights of [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) with FAISS. First use requires internet access unless the data are cached. An optional `LAB_ASSETS` directory can hold `tokenizer.json` and `onnx/model.onnx` for offline model loading. Task 12 rebuilds the index itself.
 
@@ -76,7 +80,22 @@ TASKS/
 docs/images/                  Selected notebook figures and LGU emblem
 ```
 
-The combined notebook and Word file at the repository root preserve an earlier Colab run. Use the individual folders for this submission. Each report uses its own experiment. For example, the earlier Colab CNN scored 87.00% and the standalone CPU run scored 87.10%.
+The root files named Deep Learning Lab preserve the earlier single-notebook experiment. Use All Lab Reports.docx and the individual folders for the latest Colab results. Package versions for each task are recorded in its metrics.json.
+
+For a fresh Colab runtime install missing packages before the first cell. Tasks 6 and 12 need Playwright and Chromium. Tasks 11 and 12 need FAISS, ONNX Runtime and the MiniLM tokenizer. Task 12 also uses Gradio. The screenshot steps run inside the hosted environment. Training scores can vary on another runtime.
+
+For Tasks 6 and 12, run these commands in a Colab setup cell.
+
+```python
+%pip install playwright
+!python -m playwright install --with-deps chromium
+```
+
+For Tasks 11 and 12, install the retrieval packages. Only Task 12 needs Gradio.
+
+```python
+%pip install onnxruntime faiss-cpu tokenizers==0.22.2 huggingface-hub==0.36.0 gradio==5.49.1
+```
 
 ## Rebuild and verify
 
@@ -86,6 +105,7 @@ Run these commands in order from the project root. Omit the task numbers on the 
 python TASKS/_build/build.py 1 2
 python TASKS/_build/reports.py 1 2
 python TASKS/_build/verify.py
+python TASKS/_build/combine.py
 ```
 
 The runner executes each Python cell in order in a fresh task namespace and captures its printed output and plots with nbformat. The numbered text sources hold the title, objective, data, headings, libraries, setup and three parts. Shared code in `common.txt` and `finish.txt` handles exports. To change an implementation, edit its source, rebuild and review the results. The Word generator selects excerpts from the executed code. Update its selection if a line changes.
@@ -94,6 +114,6 @@ The [verification ledger](TASKS/verification.csv) records 60 code cells, 23 PNGs
 
 ## Run notes and use
 
-An early Task 7 export reused an image index as a class index. The corrected run uses separate indices. Task 4 stores overall accuracy separately from class support. In Task 12, the 0.40 cutoff returned library hours for a bus question. The final 0.50 cutoff rejected it. The notebook includes both responses. Keras emitted a deprecation warning during session reset. No final code cell failed.
+Without retrieved text the extractor always says Unknown. It got 2/5 correct that way and 5/5 with retrieval. For the bus question at 0.40 it returned ‘The library opens at 8 am and closes at 6 pm from Monday to Friday.’. At 0.50 it returned ‘Unknown’. The first runs of Tasks 6 and 12 stopped because Chromium lacked libatk. After installing the browser dependencies, both ran again from the beginning. All submitted notebooks completed without cell exceptions.
 
 This private repository contains student details and course material. Keep the course sheet and LGU emblem under their original terms. No redistribution license is granted here. See [contribution notes](CONTRIBUTING.md).
