@@ -1,119 +1,129 @@
 # Deep Learning Lab
 
-**Muhammad Zain** · Fa-23/BSCS/530 · Section L  
-Department of Computer Science, Lahore Garrison University
+**Muhammad Zain** · Fa-23/BSCS/530 · Section L · Computer Science, Lahore Garrison University
 
-These 12 independent exercises cover neural networks, data preparation and a handbook search tool. Each folder includes an executed notebook, a Word report and the underlying results. The [official task sheet](TASKS/DL%20Lab%20Tasks.pdf) defines the questions.
+[Task guide](#task-guide) · [Results](#results) · [All outputs](docs/outputs.md) · [Setup](#setup) · [Verification](#verification) · [Repository map](#repository-map)
 
-[Combined Word report](All%20Lab%20Reports.docx) · [Colab execution times](TASKS/colab-runs.csv) · [Verification results](TASKS/verification.csv)
+Twelve independent Python notebooks explore how neural networks learn, how data preparation affects evaluation, and how retrieval changes a chatbot’s answers. Each notebook includes its saved run. Start with the [course questions](TASKS/DL%20Lab%20Tasks.pdf) or read the [combined Word report](All%20Lab%20Reports.docx).
 
-## Task index
+![Two moons test set with the straight decision boundary of a single neuron and the curved boundary of an MLP](TASKS/LabTask02/outputs/figures/boundaries.png)
 
-Choose a task number to browse its files. Open **Word** or **ZIP** and select **Download raw file** on GitHub. The ZIP contains the output folder only. Use **Code → Download ZIP** on the repository home page for the entire project.
+**Task 02 · What does a hidden layer change?** On the same 100 test points, the single neuron classified 86 correctly. The multilayer perceptron followed the two curves and classified 98 correctly. [Compare the models](TASKS/LabTask02/outputs/tables/accuracy.csv)
 
-| Task | Topic | Code | Report | Outputs | Findings |
-| --- | --- | --- | --- | --- | --- |
-| [01](TASKS/LabTask01/) | TensorFlow and Keras basics | [Notebook](TASKS/LabTask01/Fa-23-BSCS-530_LabTask01.ipynb) | [Word](TASKS/LabTask01/Fa-23-BSCS-530_LabTask01.docx) | [ZIP](TASKS/LabTask01/Fa-23-BSCS-530_LabTask01_outputs.zip) | [Results](TASKS/LabTask01/outputs/RESULTS.md) |
-| [02](TASKS/LabTask02/) | Hidden layers and forward propagation | [Notebook](TASKS/LabTask02/Fa-23-BSCS-530_LabTask02.ipynb) | [Word](TASKS/LabTask02/Fa-23-BSCS-530_LabTask02.docx) | [ZIP](TASKS/LabTask02/Fa-23-BSCS-530_LabTask02_outputs.zip) | [Results](TASKS/LabTask02/outputs/RESULTS.md) |
-| [03](TASKS/LabTask03/) | MNIST digit recognition | [Notebook](TASKS/LabTask03/Fa-23-BSCS-530_LabTask03.ipynb) | [Word](TASKS/LabTask03/Fa-23-BSCS-530_LabTask03.docx) | [ZIP](TASKS/LabTask03/Fa-23-BSCS-530_LabTask03_outputs.zip) | [Results](TASKS/LabTask03/outputs/RESULTS.md) |
-| [04](TASKS/LabTask04/) | Binary classification and decision thresholds | [Notebook](TASKS/LabTask04/Fa-23-BSCS-530_LabTask04.ipynb) | [Word](TASKS/LabTask04/Fa-23-BSCS-530_LabTask04.docx) | [ZIP](TASKS/LabTask04/Fa-23-BSCS-530_LabTask04_outputs.zip) | [Results](TASKS/LabTask04/outputs/RESULTS.md) |
-| [05](TASKS/LabTask05/) | Multiclass classification with softmax | [Notebook](TASKS/LabTask05/Fa-23-BSCS-530_LabTask05.ipynb) | [Word](TASKS/LabTask05/Fa-23-BSCS-530_LabTask05.docx) | [ZIP](TASKS/LabTask05/Fa-23-BSCS-530_LabTask05_outputs.zip) | [Results](TASKS/LabTask05/outputs/RESULTS.md) |
-| [06](TASKS/LabTask06/) | Convolution, padding, stride and pooling | [Notebook](TASKS/LabTask06/Fa-23-BSCS-530_LabTask06.ipynb) | [Word](TASKS/LabTask06/Fa-23-BSCS-530_LabTask06.docx) | [ZIP](TASKS/LabTask06/Fa-23-BSCS-530_LabTask06_outputs.zip) | [Results](TASKS/LabTask06/outputs/RESULTS.md) |
-| [07](TASKS/LabTask07/) | Fashion-MNIST with a CNN and an MLP | [Notebook](TASKS/LabTask07/Fa-23-BSCS-530_LabTask07.ipynb) | [Word](TASKS/LabTask07/Fa-23-BSCS-530_LabTask07.docx) | [ZIP](TASKS/LabTask07/Fa-23-BSCS-530_LabTask07_outputs.zip) | [Results](TASKS/LabTask07/outputs/RESULTS.md) |
-| [08](TASKS/LabTask08/) | Exploring Titanic passenger records | [Notebook](TASKS/LabTask08/Fa-23-BSCS-530_LabTask08.ipynb) | [Word](TASKS/LabTask08/Fa-23-BSCS-530_LabTask08.docx) | [ZIP](TASKS/LabTask08/Fa-23-BSCS-530_LabTask08_outputs.zip) | [Results](TASKS/LabTask08/outputs/RESULTS.md) |
-| [09](TASKS/LabTask09/) | Cleaning, encoding and scaling the Titanic data | [Notebook](TASKS/LabTask09/Fa-23-BSCS-530_LabTask09.ipynb) | [Word](TASKS/LabTask09/Fa-23-BSCS-530_LabTask09.docx) | [ZIP](TASKS/LabTask09/Fa-23-BSCS-530_LabTask09_outputs.zip) | [Results](TASKS/LabTask09/outputs/RESULTS.md) |
-| [10](TASKS/LabTask10/) | Fraud recall and image augmentation | [Notebook](TASKS/LabTask10/Fa-23-BSCS-530_LabTask10.ipynb) | [Word](TASKS/LabTask10/Fa-23-BSCS-530_LabTask10.docx) | [ZIP](TASKS/LabTask10/Fa-23-BSCS-530_LabTask10_outputs.zip) | [Results](TASKS/LabTask10/outputs/RESULTS.md) |
-| [11](TASKS/LabTask11/) | Handbook retrieval with MiniLM and FAISS | [Notebook](TASKS/LabTask11/Fa-23-BSCS-530_LabTask11.ipynb) | [Word](TASKS/LabTask11/Fa-23-BSCS-530_LabTask11.docx) | [ZIP](TASKS/LabTask11/Fa-23-BSCS-530_LabTask11_outputs.zip) | [Results](TASKS/LabTask11/outputs/RESULTS.md) |
-| [12](TASKS/LabTask12/) | Handbook chatbot and evaluation | [Notebook](TASKS/LabTask12/Fa-23-BSCS-530_LabTask12.ipynb) | [Word](TASKS/LabTask12/Fa-23-BSCS-530_LabTask12.docx) | [ZIP](TASKS/LabTask12/Fa-23-BSCS-530_LabTask12_outputs.zip) | [Results](TASKS/LabTask12/outputs/RESULTS.md) |
+## Task guide
 
-## Selected results
+Select a **topic** to open its executed notebook, a **result** to inspect the supporting CSV, or a **number** to browse the task folder. The [output index](docs/outputs.md) links every figure, metrics file, table folder and ZIP.
 
-With 400 points for training and 100 for testing, the single neuron scored 86.0%. The hidden layer bent the boundary around the moons and scored 98.0%.
+| Lab | Notebook | Saved result | Report |
+| :-- | :-- | :-- | :-- |
+| [01](TASKS/LabTask01/) | [Taxi fare regression](TASKS/LabTask01/Fa-23-BSCS-530_LabTask01.ipynb) | [Rs. 425.00 for 12.5 km](TASKS/LabTask01/outputs/tables/prediction.csv) | [Findings](TASKS/LabTask01/outputs/RESULTS.md) · [Word](TASKS/LabTask01/Fa-23-BSCS-530_LabTask01.docx) |
+| [02](TASKS/LabTask02/) | [Two moons and hidden layers](TASKS/LabTask02/Fa-23-BSCS-530_LabTask02.ipynb) | [86% → 98% test accuracy](TASKS/LabTask02/outputs/tables/accuracy.csv) | [Findings](TASKS/LabTask02/outputs/RESULTS.md) · [Word](TASKS/LabTask02/Fa-23-BSCS-530_LabTask02.docx) |
+| [03](TASKS/LabTask03/) | [MNIST batch size](TASKS/LabTask03/Fa-23-BSCS-530_LabTask03.ipynb) | [96.96% vs 96.93%](TASKS/LabTask03/outputs/tables/comparison.csv) | [Findings](TASKS/LabTask03/outputs/RESULTS.md) · [Word](TASKS/LabTask03/Fa-23-BSCS-530_LabTask03.docx) |
+| [04](TASKS/LabTask04/) | [Binary classification thresholds](TASKS/LabTask04/Fa-23-BSCS-530_LabTask04.ipynb) | [3 → 2 missed positives](TASKS/LabTask04/outputs/tables/thresholds.csv) | [Findings](TASKS/LabTask04/outputs/RESULTS.md) · [Word](TASKS/LabTask04/Fa-23-BSCS-530_LabTask04.docx) |
+| [05](TASKS/LabTask05/) | [Wine classification](TASKS/LabTask05/Fa-23-BSCS-530_LabTask05.ipynb) | [36/36 test predictions correct](TASKS/LabTask05/outputs/tables/confusion.csv) | [Findings](TASKS/LabTask05/outputs/RESULTS.md) · [Word](TASKS/LabTask05/Fa-23-BSCS-530_LabTask05.docx) |
+| [06](TASKS/LabTask06/) | [Convolution and pooling](TASKS/LabTask06/Fa-23-BSCS-530_LabTask06.ipynb) | [18,816 CNN parameters](TASKS/LabTask06/outputs/tables/layers.csv) | [Findings](TASKS/LabTask06/outputs/RESULTS.md) · [Word](TASKS/LabTask06/Fa-23-BSCS-530_LabTask06.docx) |
+| [07](TASKS/LabTask07/) | [Fashion-MNIST classifiers](TASKS/LabTask07/Fa-23-BSCS-530_LabTask07.ipynb) | [87.00% CNN vs 86.31% MLP](TASKS/LabTask07/outputs/tables/comparison.csv) | [Findings](TASKS/LabTask07/outputs/RESULTS.md) · [Word](TASKS/LabTask07/Fa-23-BSCS-530_LabTask07.docx) |
+| [08](TASKS/LabTask08/) | [Titanic exploration](TASKS/LabTask08/Fa-23-BSCS-530_LabTask08.ipynb) | [714 ages recorded in 891 rows](TASKS/LabTask08/outputs/tables/summary.csv) | [Findings](TASKS/LabTask08/outputs/RESULTS.md) · [Word](TASKS/LabTask08/Fa-23-BSCS-530_LabTask08.docx) |
+| [09](TASKS/LabTask09/) | [Titanic preprocessing](TASKS/LabTask09/Fa-23-BSCS-530_LabTask09.ipynb) | [627 train and 157 test rows](TASKS/LabTask09/outputs/tables/shapes.csv) | [Findings](TASKS/LabTask09/outputs/RESULTS.md) · [Word](TASKS/LabTask09/Fa-23-BSCS-530_LabTask09.docx) |
+| [10](TASKS/LabTask10/) | [Fraud recall and augmentation](TASKS/LabTask10/Fa-23-BSCS-530_LabTask10.ipynb) | [71.43% recall with oversampling](TASKS/LabTask10/outputs/tables/recall.csv) | [Findings](TASKS/LabTask10/outputs/RESULTS.md) · [Word](TASKS/LabTask10/Fa-23-BSCS-530_LabTask10.docx) |
+| [11](TASKS/LabTask11/) | [Handbook search](TASKS/LabTask11/Fa-23-BSCS-530_LabTask11.ipynb) | [Chunk 1 ranked first at 0.5284](TASKS/LabTask11/outputs/tables/retrieval.csv) | [Findings](TASKS/LabTask11/outputs/RESULTS.md) · [Word](TASKS/LabTask11/Fa-23-BSCS-530_LabTask11.docx) |
+| [12](TASKS/LabTask12/) | [Handbook chatbot](TASKS/LabTask12/Fa-23-BSCS-530_LabTask12.ipynb) | [5/5 answers scored correct](TASKS/LabTask12/outputs/tables/evaluation.csv) | [Findings](TASKS/LabTask12/outputs/RESULTS.md) · [Word](TASKS/LabTask12/Fa-23-BSCS-530_LabTask12.docx) |
 
-![Decision boundaries for the same two moons](docs/images/boundaries.png)
+## Results
 
-On MNIST, both batch sizes used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 96.96% for 64 and 96.93% for 256.
+### Image classification
 
-On Fashion-MNIST, both models used 54,000 training and 6,000 validation images. The CNN scored 87.00% and the MLP scored 86.31% on the test set. The most confused pair was T-shirt and Shirt. The CNN made 68 errors in one direction and 174 in the other, for 242 in total.
+On MNIST, increasing the batch size from 64 to 256 reduced the number of updates per epoch from 844 to 211. Test accuracy differed by just **0.03 percentage points** after five epochs with the same starting weights. [Training curves for 64](TASKS/LabTask03/outputs/figures/batch_64_curves.png) · [Training curves for 256](TASKS/LabTask03/outputs/figures/batch_256_curves.png)
 
-![Five Fashion-MNIST mistakes with both labels](docs/images/mistakes.png)
+On Fashion-MNIST, the CNN reached **87.00%** with 27,562 parameters. The MLP reached **86.31%** with 50,890. The CNN confused T-shirt and Shirt 242 times across both directions in the [confusion matrix](TASKS/LabTask07/outputs/tables/confusion.csv).
 
-Lowering the cutoff changed malignant recall from 92.86% to 95.24%. False alarms changed from 1 to 2. This is a classroom exercise.
+![Five Fashion-MNIST errors showing the predicted and true labels](TASKS/LabTask07/outputs/figures/mistakes.png)
 
-The handbook example uses ten fictional rules. The first chunk contains the attendance rule. The chatbot answered all three supported questions and returned Unknown for the other two. Its no-retrieval baseline always returns Unknown.
+### Finding rare cases
 
-![Cosine similarity between questions and chunks](docs/images/similarity.png)
+In the [threshold experiment](TASKS/LabTask04/outputs/tables/thresholds.csv), lowering the cutoff from 0.5 to 0.3 caught one more positive case out of 42 and raised false alarms from one to two. This exercise uses a classroom dataset.
 
-## Install and run
+Task 10 changed the training distribution while keeping the same 21 positive cases in the synthetic fraud test set. [View the sampling counts and recall](TASKS/LabTask10/outputs/tables/recall.csv).
 
-The submitted notebooks ran in Google Colab with Python 3.13.18. Each ran from its first cell in an independent Jupyter kernel via nbclient. The following setup is for local reruns. Use a 64-bit Python 3.12 environment. No GPU or paid model API is required. Start in the repository root.
+| Training set | Fraud cases found | Recall |
+| :-- | --: | --: |
+| Original | 8 / 21 | 38.10% |
+| Random oversampling | 15 / 21 | 71.43% |
+| SMOTE | 14 / 21 | 66.67% |
 
-```powershell
+### Handbook retrieval
+
+MiniLM embeds each of three overlapping chunks from a fictional handbook into 384 dimensions. FAISS ranked the chunk containing the attendance rule first. The extractor quotes a rule when its score reaches 0.50 and returns **Unknown** otherwise.
+
+![Similarity of three questions to the three handbook chunks](TASKS/LabTask11/outputs/figures/similarity.png)
+
+The [five-question evaluation](TASKS/LabTask12/outputs/tables/evaluation.csv) includes three supported questions and two outside the handbook. Always answering Unknown scored **2/5**. With retrieval the system scored **5/5** on this small example. At a [lower cutoff of 0.40](TASKS/LabTask12/outputs/tables/cutoff.csv), a bus question incorrectly returned library hours. [See the Gradio conversation](TASKS/LabTask12/outputs/figures/chat.png).
+
+## Technologies
+
+| Purpose | Tools |
+| :-- | :-- |
+| Training and evaluation | TensorFlow, Keras, scikit-learn, imbalanced-learn |
+| Data and visualization | NumPy, pandas, Matplotlib, seaborn |
+| Search and chat | Hugging Face tokenizers, ONNX Runtime, FAISS, Gradio |
+| Execution and reporting | JupyterLab, nbformat, Playwright, Pillow, python-docx |
+
+## Setup
+
+To read the results, open any notebook or findings page above. For a local rerun, use 64-bit Python 3.12 and Git. Start in a fresh clone so the submitted outputs remain available.
+
+```bash
+git clone https://github.com/ZAINI-CODE/deep-learning-lab.git
+cd deep-learning-lab
 python -m venv .venv
-./.venv/Scripts/Activate.ps1
+```
+
+Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on Linux. Then install the [local dependencies](requirements.txt).
+
+```bash
 python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-On Linux, activate the environment with `source .venv/bin/activate`. For the screenshots in Tasks 6 and 12, Windows uses installed Microsoft Edge. On Linux install the Playwright browser with `python -m playwright install --with-deps chromium` before running those tasks.
+1. Open a notebook inside its own task directory, for example [Task 01](TASKS/LabTask01/). Run all cells in order. Relative writes can replace the task’s saved outputs.
+2. Allow first-run downloads for MNIST, Fashion-MNIST, Titanic and [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). For offline model loading, point `LAB_ASSETS` at a directory containing `tokenizer.json` and `onnx/model.onnx`.
+3. Tasks 06 and 12 capture browser screenshots. Windows uses installed Edge. On Linux run `python -m playwright install --with-deps chromium` before starting these tasks. Task 12 rebuilds its own index and starts a local Gradio app. Stop its kernel when finished.
 
-Open the notebook in its own task directory and run all cells in order. Each run writes relative to the working directory. Keep a copy of the saved run before replacing it. Task 12 starts a local Gradio server and uses a browser to capture an answer. Stop the kernel when finished.
+## Verification
 
-Keras loads MNIST and Fashion-MNIST. Seaborn loads Titanic. Scikit-learn supplies the other datasets and simulations. Tasks 11 and 12 use the tokenizer and ONNX weights of [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) with FAISS. First use requires internet access unless the data are cached. An optional `LAB_ASSETS` directory can hold `tokenizer.json` and `onnx/model.onnx` for offline model loading. Task 12 rebuilds the index itself.
-
-## Project layout
-
-```text
-TASKS/
-  DL Lab Tasks.pdf
-  _build/                     Notebook sources, runner, Word generator and checks
-  verification.csv            Checks for the submitted runs
-  LabTask01/                  Same structure through LabTask12
-    Fa-23-BSCS-530_LabTask01.ipynb
-    Fa-23-BSCS-530_LabTask01.docx
-    Fa-23-BSCS-530_LabTask01_outputs.zip
-    outputs/
-      RESULTS.md              Findings and links
-      metrics.json            Environment, numerical records and conclusions
-      tables/                 CSV exports
-      figures/                PNG plots and screenshots
-docs/images/                  Selected notebook figures and LGU emblem
-```
-
-The root files named Deep Learning Lab preserve the earlier single-notebook experiment. Use All Lab Reports.docx and the individual folders for the latest Colab results. Package versions for each task are recorded in its metrics.json.
-
-For a fresh Colab runtime install missing packages before the first cell. Tasks 6 and 12 need Playwright and Chromium. Tasks 11 and 12 need FAISS, ONNX Runtime and the MiniLM tokenizer. Task 12 also uses Gradio. The screenshot steps run inside the hosted environment. Training scores can vary on another runtime.
-
-For Tasks 6 and 12, run these commands in a Colab setup cell.
-
-```python
-%pip install playwright
-!python -m playwright install --with-deps chromium
-```
-
-For Tasks 11 and 12, install the retrieval packages. Only Task 12 needs Gradio.
-
-```python
-%pip install onnxruntime faiss-cpu tokenizers==0.22.2 huggingface-hub==0.36.0 gradio==5.49.1
-```
-
-## Rebuild and verify
-
-Run these commands in order from the project root. Omit the task numbers on the first two commands to rebuild all 12. The verifier checks all tasks.
+Run this from the repository root to check the saved submission without retraining models. The verifier rewrites [verification.csv](TASKS/verification.csv).
 
 ```bash
-python TASKS/_build/build.py 1 2
-python TASKS/_build/reports.py 1 2
 python TASKS/_build/verify.py
-python TASKS/_build/combine.py
 ```
 
-The runner executes each Python cell in order in a fresh task namespace and captures its printed output and plots with nbformat. The numbered text sources hold the title, objective, data, headings, libraries, setup and three parts. Shared code in `common.txt` and `finish.txt` handles exports. To change an implementation, edit its source, rebuild and review the results. The Word generator selects excerpts from the executed code. Update its selection if a line changes.
+The 12 submitted runs passed checks covering **60 code cells**, **23 PNGs**, **48 CSV tables** and **95 files inside the output archives**. The checker compares notebook sources and images, numerical records, Word tables and ZIP contents. These counts overlap because each ZIP includes the corresponding output files.
 
-The [verification ledger](TASKS/verification.csv) records 60 code cells, 23 PNGs, 48 CSV files and 95 archived artifacts. The checker compares CSV values, notebook images, report tables, calculations and ZIP contents. Some checks are specific to this dataset and expected answers. Hardware, package versions and training order can change scores. Review new measurements before updating the examples above.
+The [Colab log](TASKS/colab-runs.csv) records Python 3.13.18. The submitted runs used independent kernels through nbclient. Tasks 06 and 12 were restarted after installing missing Chromium libraries. Each task’s `metrics.json` records its package versions. The local environment differs from Colab, so training results can vary.
 
-## Run notes and use
+## Repository map
 
-Without retrieved text the extractor always says Unknown. It got 2/5 correct that way and 5/5 with retrieval. For the bus question at 0.40 it returned ‘The library opens at 8 am and closes at 6 pm from Monday to Friday.’. At 0.50 it returned ‘Unknown’. The first runs of Tasks 6 and 12 stopped because Chromium lacked libatk. After installing the browser dependencies, both ran again from the beginning. All submitted notebooks completed without cell exceptions.
+```text
+All Lab Reports.docx            Combined submission
+TASKS/
+├── DL Lab Tasks.pdf            Course questions
+├── LabTask01/ … LabTask12/     One directory per exercise
+│   ├── *.ipynb                 Executed notebook
+│   ├── *.docx                  Individual report
+│   ├── *_outputs.zip           Portable copy of outputs/
+│   └── outputs/
+│       ├── RESULTS.md          Findings and supporting links
+│       ├── metrics.json        Run environment and measurements
+│       ├── figures/            Plots and screenshots
+│       └── tables/             CSV exports
+├── _build/                     Sources, runner and report tools
+├── colab-runs.csv              Execution times
+└── verification.csv            Per-task checks
+docs/                           Output index and report assets
+archive/                        Earlier notebook and report
+requirements.txt                Local environment
+```
 
-This private repository contains student details and course material. Keep the course sheet and LGU emblem under their original terms. No redistribution license is granted here. See [contribution notes](CONTRIBUTING.md).
+The [archive](archive/) preserves the earlier combined experiment. Use [TASKS](TASKS/) for the submitted runs. See [contribution notes](CONTRIBUTING.md) for rebuilding reports and notebooks.
+
+The course sheet and LGU emblem remain subject to their original terms. No redistribution license is granted here.
