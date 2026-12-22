@@ -1,15 +1,15 @@
 {
   "task": 2,
   "title": "Hidden layers and forward propagation",
-  "python": "3.12.16",
-  "platform": "Windows",
+  "python": "3.13.18",
+  "platform": "Linux",
   "packages": {
-    "numpy": "2.2.6",
-    "pandas": "2.3.3",
-    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
     "seaborn": "0.13.2",
-    "tensorflow": "2.20.0",
-    "scikit-learn": "1.7.2"
+    "tensorflow": "2.22.0",
+    "scikit-learn": "1.6.1"
   },
   "tables": {
     "accuracy": [
