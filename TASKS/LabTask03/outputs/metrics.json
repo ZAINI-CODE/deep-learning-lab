@@ -1,14 +1,14 @@
 {
   "task": 3,
   "title": "MNIST digit recognition",
-  "python": "3.12.16",
-  "platform": "Windows",
+  "python": "3.13.18",
+  "platform": "Linux",
   "packages": {
-    "numpy": "2.2.6",
-    "pandas": "2.3.3",
-    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
     "seaborn": "0.13.2",
-    "tensorflow": "2.20.0"
+    "tensorflow": "2.22.0"
   },
   "tables": {
     "samples": [
@@ -69,38 +69,38 @@
     "batch_64_history": [
       {
         "epoch": 1,
-        "accuracy": 0.915481507778168,
-        "loss": 0.293111503124237,
-        "val_accuracy": 0.960833311080933,
-        "val_loss": 0.129987075924873
+        "accuracy": 0.915759265422821,
+        "loss": 0.292961686849594,
+        "val_accuracy": 0.961000025272369,
+        "val_loss": 0.130464136600494
       },
       {
         "epoch": 2,
-        "accuracy": 0.961907386779785,
-        "loss": 0.126854300498962,
-        "val_accuracy": 0.969833314418793,
-        "val_loss": 0.097656451165676
+        "accuracy": 0.961685180664062,
+        "loss": 0.126960501074791,
+        "val_accuracy": 0.968999981880188,
+        "val_loss": 0.096660442650318
       },
       {
         "epoch": 3,
-        "accuracy": 0.974092602729797,
-        "loss": 0.086230412125587,
-        "val_accuracy": 0.97350001335144,
-        "val_loss": 0.086160123348236
+        "accuracy": 0.974370360374451,
+        "loss": 0.08619187772274,
+        "val_accuracy": 0.974833309650421,
+        "val_loss": 0.085908435285091
       },
       {
         "epoch": 4,
-        "accuracy": 0.981074094772339,
-        "loss": 0.063351199030876,
-        "val_accuracy": 0.97350001335144,
-        "val_loss": 0.086053587496281
+        "accuracy": 0.981055557727814,
+        "loss": 0.063301905989647,
+        "val_accuracy": 0.975000023841858,
+        "val_loss": 0.084300674498081
       },
       {
         "epoch": 5,
-        "accuracy": 0.985759258270264,
-        "loss": 0.04727590456605,
-        "val_accuracy": 0.97350001335144,
-        "val_loss": 0.087832845747471
+        "accuracy": 0.985722243785858,
+        "loss": 0.048038370907307,
+        "val_accuracy": 0.974333345890045,
+        "val_loss": 0.093072019517422
       }
     ],
     "batch_256_history": [
@@ -109,45 +109,45 @@
         "accuracy": 0.880537033081055,
         "loss": 0.439423888921738,
         "val_accuracy": 0.953166663646698,
-        "val_loss": 0.180408716201782
+        "val_loss": 0.18040868639946
       },
       {
         "epoch": 2,
-        "accuracy": 0.947259247303009,
-        "loss": 0.181987687945366,
-        "val_accuracy": 0.961499989032745,
-        "val_loss": 0.13203689455986
+        "accuracy": 0.947296321392059,
+        "loss": 0.181986346840858,
+        "val_accuracy": 0.961166679859161,
+        "val_loss": 0.132268711924553
       },
       {
         "epoch": 3,
-        "accuracy": 0.961259245872498,
-        "loss": 0.131897658109665,
+        "accuracy": 0.961351871490478,
+        "loss": 0.131892591714859,
         "val_accuracy": 0.967999994754791,
-        "val_loss": 0.112727925181389
+        "val_loss": 0.113097354769707
       },
       {
         "epoch": 4,
-        "accuracy": 0.969277799129486,
-        "loss": 0.102815598249435,
-        "val_accuracy": 0.970333337783814,
-        "val_loss": 0.104253485798836
+        "accuracy": 0.969740748405456,
+        "loss": 0.102584771811962,
+        "val_accuracy": 0.970833361148834,
+        "val_loss": 0.103826813399792
       },
       {
         "epoch": 5,
-        "accuracy": 0.975833356380463,
-        "loss": 0.083497799932957,
-        "val_accuracy": 0.972333312034607,
-        "val_loss": 0.09734795987606
+        "accuracy": 0.97598147392273,
+        "loss": 0.083324700593948,
+        "val_accuracy": 0.972166657447815,
+        "val_loss": 0.097337625920773
       }
     ],
     "comparison": [
       {
         "Batch": 64,
-        "Accuracy": 0.973800003528595
+        "Accuracy": 0.969600021839142
       },
       {
         "Batch": 256,
-        "Accuracy": 0.969399988651276
+        "Accuracy": 0.969299972057342
       }
     ]
   },
@@ -159,7 +159,7 @@
   "findings": {
     "A": "Dividing by 255 gives pixel values from 0 to 1. Each training row holds 784 pixels.",
     "B": "One bias per unit gives 109,386 parameters in total. The layer counts agree with the Keras summary.",
-    "C": "Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 97.38% for 64 and 96.94% for 256."
+    "C": "Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 96.96% for 64 and 96.93% for 256."
   },
-  "conclusion": "Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was 0.44 percentage points."
+  "conclusion": "Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was 0.03 percentage points."
 }

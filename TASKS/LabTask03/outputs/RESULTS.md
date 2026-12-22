@@ -12,11 +12,11 @@ One bias per unit gives 109,386 parameters in total. The layer counts agree with
 
 ## Part C
 
-Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 97.38% for 64 and 96.94% for 256.
+Each run used the same starting weights, 54,000 training images and 6,000 validation images. The test accuracies were 96.96% for 64 and 96.93% for 256.
 
 ## Conclusion
 
-Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was 0.44 percentage points.
+Batch size 64 gave 844 updates per epoch against 211 for size 256. The accuracy difference (64 minus 256) was 0.03 percentage points.
 
 ## Tables
 
