@@ -102,6 +102,7 @@ def report(i):
     cells=json.loads(book.read_text(encoding="utf8"))["cells"]
     m=json.loads((folder/"outputs/metrics.json").read_text(encoding="utf8"))
     title,objective,data,labels=(base/f"{i:02}.txt").read_text(encoding="utf8").split("\n---\n")[:4]
+    runtime = "Google Colab" if json.loads(book.read_text(encoding="utf8"))["metadata"].get("execution_host") == "Google Colab" else m["platform"]
     d=Document()
     d.core_properties.author="Muhammad Zain"
     d.core_properties.title=title
@@ -132,7 +133,7 @@ def report(i):
     centered(title,15,True,3)
     centered("Deep Learning Lab",13,False,2).runs[0].italic=True
     d.add_paragraph()
-    addtable(d,[["Student name","Muhammad Zain"],["Roll number","Fa-23/BSCS/530"],["Section / semester","L / 7th"],["Course","Deep Learning Lab"],["Course instructor","Miss Farwa Khan"],["Lab task / marks available",f"{i:02} / 10"],["Execution environment",f"{m['platform']} CPU, Python {m['python']}"]],[1.15,1.65],12,True)
+    addtable(d,[["Student name","Muhammad Zain"],["Roll number","Fa-23/BSCS/530"],["Section / semester","L / 7th"],["Course","Deep Learning Lab"],["Course instructor","Miss Farwa Khan"],["Lab task / marks available",f"{i:02} / 10"],["Execution environment",f"{runtime}, Python {m['python']}"]],[1.15,1.65],12,True)
     centered(f"Notebook and output archive\n{book.stem}.ipynb\n{book.stem}_outputs.zip",11,False,22)
     for j,(part,label,plan) in enumerate(zip("ABC",labels.split("|"),parts[i])):
         cue,count,tables,figs=plan
