@@ -27,10 +27,15 @@ def figure(name):
     plt.tight_layout()
     plt.savefig(root / "figures" / (name + ".png"), dpi=145, bbox_inches="tight")
     metrics["figures"].append(name)
-    plt.show()
+    if "ipykernel" in __import__("sys").modules:
+        from IPython.display import Image, display
+        display(Image(filename=str(root / "figures" / (name + ".png"))))
+    else:
+        plt.show()
     plt.close()
 
 def finding(part, text):
     metrics["findings"][part] = text
     print(text)
+
 
