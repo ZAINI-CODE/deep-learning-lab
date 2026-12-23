@@ -66,7 +66,7 @@ TensorFlow/Keras, NumPy, pandas, Matplotlib, seaborn, scikit-learn, imbalanced-l
 - [Colab run timings](TASKS/colab-runs.csv)
 - [Official Deep Learning task sheet](TASKS/DL%20Lab%20Tasks.pdf)
 - [Combined Word reports](All%20Lab%20Reports.docx)
-- [Computer Vision Lab manuals, notebooks and assignments](https://github.com/ZAINI-CODE/computer-vision-lab)
+- [Computer Vision Lab manuals, notebooks and assignments (private; access required)](https://github.com/ZAINI-CODE/computer-vision-lab)
 
 ---
 **Course:** Deep Learning Lab · **Department:** Computer Science · **Lahore Garrison University, Lahore**
