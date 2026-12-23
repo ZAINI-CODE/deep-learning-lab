@@ -6,7 +6,7 @@
 
 Twelve Deep Learning Lab tasks for Lahore Garrison University. Each task folder contains a notebook, Word report, output archive, metrics, tables and figures. Existing implementations and task folders are preserved.
 
-Computer Vision work has a separate repository: [Computer Vision Lab manuals and assignments](https://github.com/ZAINI-CODE/computer-vision-lab), with the Task 1 reference PDF, original manuals 02–14, their notebooks and Word reports, and four assignments.
+Computer Vision work has a separate repository: [Computer Vision Lab manuals and assignments (private; access required)](https://github.com/ZAINI-CODE/computer-vision-lab), with the Task 1 reference PDF, original manuals 02–14, their notebooks and Word reports, and four assignments.
 
 ## Task index
 
